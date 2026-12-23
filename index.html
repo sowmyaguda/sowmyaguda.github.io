@@ -7,170 +7,203 @@
 <meta name="description" content="Research Software Engineer. Agentic AI, LLM evaluation and safety, multimodal and embodied AI. University of Missouri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#fafaf9;
-  --bg2:#fff;
-  --border:#e5e5e4;
-  --text:#1c1917;
-  --text2:#57534e;
-  --text3:#a8a29e;
-  --accent:#1c1917;
-  --link:#2563eb;
-  --radius:8px;
+  --bg:#0d1117;
+  --bg2:#161b22;
+  --bg3:#21262d;
+  --border:#30363d;
+  --text:#e6edf3;
+  --text2:#8b949e;
+  --text3:#484f58;
+  --accent:#58a6ff;
+  --accent-dim:rgba(88,166,255,.1);
+  --green:#3fb950;
+  --orange:#d29922;
 }
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{
-  font-family:'Inter',system-ui,sans-serif;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
   background:var(--bg);color:var(--text);
-  line-height:1.65;-webkit-font-smoothing:antialiased;
+  line-height:1.6;-webkit-font-smoothing:antialiased;
 }
-a{color:var(--link);text-decoration:none}
+a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-::selection{background:#1c1917;color:#fff}
+::selection{background:var(--accent);color:#fff}
 
-/* NAV */
 nav{
   position:sticky;top:0;z-index:50;
-  background:rgba(250,250,249,.85);
+  background:rgba(13,17,23,.8);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
 }
 .nav-inner{
-  max-width:720px;margin:0 auto;padding:0 24px;
+  max-width:960px;margin:0 auto;padding:0 24px;
   height:56px;display:flex;align-items:center;justify-content:space-between;
 }
-.nav-name{font-weight:700;font-size:.95rem;color:var(--text);text-decoration:none}
-.nav-links{display:flex;gap:24px}
+.nav-name{font-weight:700;font-size:.9rem;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:20px}
 .nav-links a{
   color:var(--text2);text-decoration:none;font-size:.82rem;font-weight:500;
   transition:color .15s;
 }
 .nav-links a:hover{color:var(--text)}
-.menu-btn{
-  display:none;background:none;border:none;color:var(--text2);
-  cursor:pointer;font-size:1.2rem;padding:4px;
-}
+.menu-btn{display:none;background:none;border:none;color:var(--text2);cursor:pointer;font-size:1.2rem}
 
-/* LAYOUT */
-.container{max-width:720px;margin:0 auto;padding:0 24px}
-section{padding:64px 0}
-section+section{border-top:1px solid var(--border)}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+section{padding:56px 0}
 
 /* HERO */
-.hero{padding:80px 0 64px}
-.hero h1{
-  font-family:'Source Serif 4',Georgia,serif;
-  font-size:2.4rem;font-weight:600;letter-spacing:-.02em;
-  line-height:1.2;margin-bottom:16px;
+.hero{padding:72px 0 56px;display:flex;gap:48px;align-items:flex-start}
+.hero-text{flex:1}
+.hero-text h1{font-size:1.8rem;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.hero-text .role{font-size:.95rem;color:var(--accent);font-weight:500;margin-bottom:14px}
+.hero-text p{font-size:.9rem;color:var(--text2);line-height:1.7;margin-bottom:20px}
+.hero-links{display:flex;gap:12px;flex-wrap:wrap}
+.hero-links a{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 16px;border-radius:6px;font-size:.82rem;font-weight:500;
+  border:1px solid var(--border);color:var(--text2);transition:all .15s;
 }
-.hero .subtitle{
-  font-size:1.05rem;color:var(--text2);margin-bottom:24px;line-height:1.7;
-}
-.hero-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem}
-.hero-links a{display:inline-flex;align-items:center;gap:5px}
-.hero-links svg{width:15px;height:15px;fill:currentColor;opacity:.7}
+.hero-links a:hover{color:var(--text);border-color:var(--text3);text-decoration:none}
+.hero-links svg{width:14px;height:14px;fill:currentColor}
 
-/* SECTION HEADINGS */
-h2{
-  font-family:'Source Serif 4',Georgia,serif;
-  font-size:1.5rem;font-weight:600;letter-spacing:-.01em;
-  margin-bottom:28px;
+/* SECTION HEADERS */
+.sh{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:24px;padding-bottom:12px;
+  border-bottom:1px solid var(--border);
 }
-h3{font-size:1rem;font-weight:600;margin-bottom:4px}
+.sh h2{font-size:1.1rem;font-weight:600}
 
 /* EXPERIENCE */
-.role{margin-bottom:36px}
-.role:last-child{margin-bottom:0}
-.role-header{margin-bottom:12px}
-.role-title{font-size:1rem;font-weight:600}
-.role-org{font-size:.9rem;color:var(--text2)}
-.role-date{font-size:.82rem;color:var(--text3)}
-.role-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.role-tag{
-  font-size:.72rem;padding:3px 8px;border-radius:4px;
-  background:#f5f5f4;border:1px solid var(--border);color:var(--text2);
+.role-block{
+  padding:20px;border-radius:8px;
+  background:var(--bg2);border:1px solid var(--border);
+  margin-bottom:16px;
 }
-.focus{margin-top:14px}
-.focus-title{font-size:.85rem;font-weight:600;margin-bottom:8px;color:var(--text)}
-.focus-sub{font-weight:400;color:var(--text3);font-size:.78rem}
-ul.bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
-ul.bullets li{
-  font-size:.88rem;color:var(--text2);line-height:1.65;
-  padding-left:16px;position:relative;
+.role-block:last-child{margin-bottom:0}
+.rb-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.rb-title{font-size:.92rem;font-weight:600}
+.rb-date{font-size:.78rem;color:var(--text3);white-space:nowrap}
+.rb-org{font-size:.84rem;color:var(--text2);margin-bottom:2px}
+.rb-fund{font-size:.76rem;color:var(--text3)}
+.focus-block{margin-top:16px}
+.focus-label{font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:6px}
+.focus-sub{font-weight:400;color:var(--text3);font-size:.76rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{
+  font-size:.7rem;padding:3px 8px;border-radius:12px;
+  background:var(--accent-dim);color:var(--accent);
+  border:1px solid rgba(88,166,255,.2);font-weight:500;
 }
-ul.bullets li::before{
-  content:'';position:absolute;left:0;top:10px;
-  width:5px;height:5px;border-radius:50%;background:var(--border);
+ul.bl{list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.bl li{font-size:.84rem;color:var(--text2);line-height:1.6;padding-left:14px;position:relative}
+ul.bl li::before{
+  content:'';position:absolute;left:0;top:9px;
+  width:4px;height:4px;border-radius:50%;background:var(--text3);
 }
 
 /* PUBLICATIONS */
-.pub{margin-bottom:20px}
+.pub{
+  padding:16px 20px;border-radius:8px;
+  background:var(--bg2);border:1px solid var(--border);
+  margin-bottom:10px;
+}
 .pub:last-child{margin-bottom:0}
-.pub-venue{font-size:.75rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
-.pub-title{font-size:.92rem;font-weight:600;line-height:1.45;margin:2px 0}
-.pub-authors{font-size:.82rem;color:var(--text3)}
-.pub-note{font-size:.78rem;color:var(--text2);margin-top:3px;font-style:italic}
+.pub-venue{font-size:.72rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.03em}
+.pub-title{font-size:.88rem;font-weight:600;line-height:1.45;margin:3px 0}
+.pub-authors{font-size:.78rem;color:var(--text3)}
+.pub-note{font-size:.76rem;color:var(--orange);margin-top:3px;font-weight:500}
 
 /* PROJECTS */
-.project{margin-bottom:20px;padding:16px 20px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)}
-.project:last-child{margin-bottom:0}
-.project h3{margin-bottom:2px}
-.project .meta{font-size:.8rem;color:var(--text3);margin-bottom:6px}
-.project p{font-size:.88rem;color:var(--text2)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.proj{
+  padding:20px;border-radius:8px;
+  background:var(--bg2);border:1px solid var(--border);
+}
+.proj h3{font-size:.9rem;font-weight:600;margin-bottom:4px}
+.proj .meta{font-size:.76rem;color:var(--text3);margin-bottom:6px}
+.proj p{font-size:.84rem;color:var(--text2);line-height:1.6}
 
 /* SKILLS */
-.skill-row{margin-bottom:14px;display:flex;gap:12px;align-items:baseline}
-.skill-row:last-child{margin-bottom:0}
-.skill-label{font-size:.82rem;font-weight:600;min-width:140px;flex-shrink:0;color:var(--text)}
-.skill-list{font-size:.85rem;color:var(--text2);line-height:1.6}
+.skill-table{width:100%}
+.skill-table tr{border-bottom:1px solid var(--border)}
+.skill-table tr:last-child{border-bottom:none}
+.skill-table td{padding:12px 0;vertical-align:top;font-size:.84rem}
+.skill-table td:first-child{
+  font-weight:600;color:var(--text);width:160px;
+  padding-right:20px;white-space:nowrap;
+}
+.skill-table td:last-child{color:var(--text2);line-height:1.6}
 
 /* EDUCATION */
-.edu{margin-bottom:20px}
-.edu:last-child{margin-bottom:0}
-.edu h3{font-size:.95rem}
-.edu .degree{font-size:.88rem;color:var(--text2)}
-.edu .details{font-size:.82rem;color:var(--text3);margin-top:2px;line-height:1.6}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.edu{
+  padding:20px;border-radius:8px;
+  background:var(--bg2);border:1px solid var(--border);
+}
+.edu h3{font-size:.9rem;font-weight:600;margin-bottom:3px}
+.edu .degree{font-size:.84rem;color:var(--accent);margin-bottom:3px}
+.edu .details{font-size:.78rem;color:var(--text2);line-height:1.6}
+.edu .gold{
+  display:inline-block;margin-top:8px;
+  font-size:.72rem;font-weight:600;color:var(--orange);
+  padding:3px 8px;border-radius:12px;
+  background:rgba(210,153,34,.1);border:1px solid rgba(210,153,34,.2);
+}
 
 /* AWARDS */
-.awards-list{columns:2;column-gap:32px}
-.award{break-inside:avoid;margin-bottom:10px;font-size:.85rem}
-.award strong{font-weight:600;color:var(--text)}
-.award span{color:var(--text3);font-size:.8rem}
+.award-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aw{
+  padding:10px 14px;border-radius:6px;
+  background:var(--bg2);border:1px solid var(--border);
+  font-size:.82rem;
+}
+.aw strong{font-weight:600}
+.aw span{color:var(--text3);font-size:.76rem;margin-left:4px}
 
 /* CERTS */
-.cert-row{margin-bottom:12px}
-.cert-row:last-child{margin-bottom:0}
-.cert-row h4{font-size:.85rem;font-weight:600;margin-bottom:4px}
-.cert-row p{font-size:.82rem;color:var(--text2)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cert{
+  padding:16px;border-radius:8px;
+  background:var(--bg2);border:1px solid var(--border);
+}
+.cert h4{font-size:.82rem;font-weight:600;color:var(--accent);margin-bottom:6px}
+.cert p{font-size:.78rem;color:var(--text2);line-height:1.5}
 
 /* CONTACT */
-.contact-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem;margin-top:12px}
+.contact-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.contact-row a{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 18px;border-radius:6px;font-size:.84rem;font-weight:500;
+  border:1px solid var(--border);color:var(--text2);transition:all .15s;
+}
+.contact-row a:hover{color:var(--text);border-color:var(--text3);text-decoration:none}
+.contact-row svg{width:15px;height:15px;fill:currentColor}
 
-/* FOOTER */
 footer{padding:32px 0;border-top:1px solid var(--border);text-align:center}
-footer p{font-size:.78rem;color:var(--text3)}
+footer p{font-size:.76rem;color:var(--text3)}
 
-/* MOBILE NAV */
+/* MOBILE */
 .mobile-menu{
   display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:40;
-  background:rgba(250,250,249,.97);backdrop-filter:blur(12px);
+  background:rgba(13,17,23,.95);backdrop-filter:blur(12px);
   flex-direction:column;align-items:center;padding-top:48px;gap:20px;
 }
 .mobile-menu.open{display:flex}
-.mobile-menu a{color:var(--text);text-decoration:none;font-size:1.05rem;font-weight:500}
+.mobile-menu a{color:var(--text);text-decoration:none;font-size:1rem;font-weight:500}
 
-/* RESPONSIVE */
 @media(max-width:640px){
   .nav-links{display:none}
   .menu-btn{display:block}
-  .hero h1{font-size:1.8rem}
-  section{padding:48px 0}
-  .awards-list{columns:1}
-  .skill-row{flex-direction:column;gap:2px}
-  .skill-label{min-width:0}
+  .hero{flex-direction:column;gap:24px}
+  .edu-grid,.award-grid{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr}
+  .skill-table td:first-child{width:auto;white-space:normal}
+  section{padding:40px 0}
 }
 </style>
 </head>
@@ -190,7 +223,6 @@ footer p{font-size:.78rem;color:var(--text3)}
     <button class="menu-btn" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">&#9776;</button>
   </div>
 </nav>
-
 <div class="mobile-menu" id="mm">
   <a href="#experience" onclick="this.parentElement.classList.remove('open')">Experience</a>
   <a href="#publications" onclick="this.parentElement.classList.remove('open')">Publications</a>
@@ -200,18 +232,252 @@ footer p{font-size:.78rem;color:var(--text3)}
   <a href="#contact" onclick="this.parentElement.classList.remove('open')">Contact</a>
 </div>
 
-<div class="container">
+<div class="wrap">
 
-<!-- HERO -->
 <section class="hero">
-  <h1>Sowmya Guda</h1>
-  <p class="subtitle">
-    Research Software Engineer at the University of Missouri. I build LLM agents, vision-language models for live traffic systems, and robots that transfer from simulation to real hardware. My work is funded by NASA, Missouri DOT, and NSF, and has been published at NeurIPS, TRB, and NGTS.
+  <div class="hero-text">
+    <h1>Sowmya Guda</h1>
+    <div class="role">Research Software Engineer</div>
+    <p>
+      I work at the TITAN Lab, University of Missouri, where I build LLM agents for Missouri DOT's statewide traffic systems, vision-language models that triage incidents across 100 live highway cameras, and robots trained in simulation and deployed on real hardware. Funded by NASA, Missouri DOT, and NSF. Published at NeurIPS, TRB, and NGTS.
+    </p>
+    <div class="hero-links">
+      <a href="mailto:sghmy@umsystem.edu">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Email
+      </a>
+      <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/sowmyaguda" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sh"><h2>Experience</h2></div>
+
+  <div class="role-block">
+    <div class="rb-top">
+      <div class="rb-title">Research Software Engineer</div>
+      <div class="rb-date">Sep 2024 - Present</div>
+    </div>
+    <div class="rb-org">TITAN Lab, University of Missouri, w/ Yaw Adu-Gyamfi</div>
+    <div class="rb-fund">Missouri DOT and NASA funded</div>
+
+    <div class="focus-block">
+      <div class="focus-label">Agentic AI <span class="focus-sub">/ adaptive and computer-use agents</span></div>
+      <div class="tags">
+        <span class="tag">Google ADK</span>
+        <span class="tag">LangGraph</span>
+        <span class="tag">MCP</span>
+        <span class="tag">Gemini</span>
+      </div>
+      <ul class="bl">
+        <li>Built computer-use agents that operate Missouri DOT's existing systems through MCP tool servers, letting engineers query the statewide live traffic database in plain English.</li>
+        <li>Designed an adaptive planner, generator, and validator loop that re-plans when a step fails. Shipped as 5 services on AWS with CI/CD, cutting latency 60%.</li>
+      </ul>
+    </div>
+
+    <div class="focus-block">
+      <div class="focus-label">LLM Evaluation, Safety, and Reliability <span class="focus-sub">/ guardrails, validators, eval harnesses</span></div>
+      <ul class="bl">
+        <li>Hardened agents against prompt injection with guardrails, sandboxed tools, and query validation.</li>
+        <li>Co-authored a benchmark-integrity audit showing 28.8% of the main brain MRI test split leaks from training, yet removing it barely moves accuracy.</li>
+        <li>Co-authored a study showing that roughly 400 labels reach 90% of full-data macro-F1 for African-language topic classification, giving low-resource teams a concrete annotation budget.</li>
+      </ul>
+    </div>
+
+    <div class="focus-block">
+      <div class="focus-label">Multimodal and Embodied AI <span class="focus-sub">/ Qwen2.5-VL, DeepStream, Jetson Thor, Isaac Sim, ROS2</span></div>
+      <div class="tags">
+        <span class="tag">Qwen2.5-VL</span>
+        <span class="tag">DeepStream</span>
+        <span class="tag">Jetson Thor</span>
+        <span class="tag">Isaac Sim</span>
+        <span class="tag">ROS2</span>
+      </div>
+      <ul class="bl">
+        <li>Fine-tuned Qwen2.5-VL-7B as a trigger-gated agent over 100 live highway cameras. YOLOv11 and ResNet18 on NVIDIA Jetson Thor keep the 7B model off idle frames, triaging crashes, lane closures, and weather, each confirmed by 482 roadside speed sensors.</li>
+        <li>Built a capability evaluation of which expert work zone inspection checks VLMs can and cannot make from drive-by video.</li>
+        <li>Trained vision-language-action policies on Isaac Sim synthetic data and transferred them to a surveyor and inspector robot pair on real hardware using ROS2, Nav2, and SLAM change maps. Best Poster at NGTS 2026.</li>
+        <li>Built an autonomous sidewalk robot that measures slopes for ADA compliance, with a navigation trade study.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role-block">
+    <div class="rb-top">
+      <div class="rb-title">Graduate Research Assistant</div>
+      <div class="rb-date">Jan 2024 - Jul 2024</div>
+    </div>
+    <div class="rb-org">Digital Biology Lab, University of Missouri, w/ Dong Xu</div>
+    <div class="rb-fund">NSF and ERDC funded</div>
+    <ul class="bl" style="margin-top:12px">
+      <li>Shipped the lab's first production LLM agent with RAG over BLAST and UniProt, cutting lookup time 45%.</li>
+      <li>Co-built an LLM hallucination evaluation suite for GPT-4, LLaMA, and Gemini on 500+ domain QA pairs. Found 3x more factual drift in answers past 4K tokens.</li>
+    </ul>
+  </div>
+
+  <div class="role-block">
+    <div class="rb-top">
+      <div class="rb-title">Research Assistant</div>
+      <div class="rb-date">Aug 2023 - Dec 2023</div>
+    </div>
+    <div class="rb-org">TITAN Lab, University of Missouri</div>
+    <div class="rb-fund">Missouri DOT funded</div>
+    <ul class="bl" style="margin-top:12px">
+      <li>Automated statewide sensor data pipelines feeding policy dashboards, cutting processing time 35% and latency 70%.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="sh"><h2>Publications</h2></div>
+  <p style="font-size:.8rem;color:var(--text3);margin-bottom:16px">* equal contribution</p>
+
+  <div class="pub">
+    <div class="pub-venue">TRB Annual Meeting, 2027</div>
+    <div class="pub-title">TITAN-Triage: Trigger-Gated Vision-Language Incident Triage on Live Highway Cameras</div>
+    <div class="pub-authors">C. Joyce*, S. Guda*, T. Muturi*, Y. Adu-Gyamfi</div>
+  </div>
+  <div class="pub">
+    <div class="pub-venue">TRB Annual Meeting, 2027</div>
+    <div class="pub-title">What Can Vision-Language Models Assess from Work Zone Drive-By Video? A Checklist-Oriented Inspection Capability Analysis</div>
+    <div class="pub-authors">L. Zhang*, C. Joyce*, S. Guda*, K. Korankye, Y. Adu-Gyamfi, P. Edara</div>
+  </div>
+  <div class="pub">
+    <div class="pub-venue">TRB Annual Meeting, 2027</div>
+    <div class="pub-title">An Autonomous Robotic Platform for ADA Slope Compliance Assessment on Sidewalks with a Navigation Trade Study</div>
+    <div class="pub-authors">T. Muturi*, C. Joyce*, S. Guda*, M. Appiah, F. Kazembabaei, Y. Adu-Gyamfi</div>
+  </div>
+  <div class="pub">
+    <div class="pub-venue">NGTS, Purdue, 2026</div>
+    <div class="pub-title">Autonomous Work Zone Inspection via Simulation-Trained VLA Models</div>
+    <div class="pub-authors">T. Muturi*, S. Guda*, C. Joyce, Y. Adu-Gyamfi</div>
+    <div class="pub-note">Best Poster Award</div>
+  </div>
+  <div class="pub">
+    <div class="pub-venue">Africa in AI @ NeurIPS, 2026</div>
+    <div class="pub-title">How Many Labels Does a Language Need? Annotation Budgets and Cross-Lingual Pooling for African-Language Text Classification</div>
+    <div class="pub-authors">B.P. Vangala, S. Guda, N. Vangala</div>
+  </div>
+  <div class="pub">
+    <div class="pub-venue">IEEE JBHI, under review, 2026</div>
+    <div class="pub-title">Scores That Hold, Benchmarks That Leak: Measuring Dataset Contamination in Public Brain-Tumor MRI Classification</div>
+    <div class="pub-authors">B.P. Vangala, S. Guda, L. Peddi, N. Vangala</div>
+    <div class="pub-note">Cited 5 times</div>
+  </div>
+  <div class="pub">
+    <div class="pub-venue">arXiv, 2026</div>
+    <div class="pub-title">Evaluation Choices Shape Biomedical ML Claims: A Pediatric Pneumonia Benchmark Case Study</div>
+    <div class="pub-authors">B.P. Vangala, S. Guda, L. Peddi, N. Vangala</div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sh"><h2>Projects</h2></div>
+  <div class="proj-grid">
+    <div class="proj">
+      <h3>TITAN MERCI</h3>
+      <div class="meta">Missouri DOT, in daily use</div>
+      <p>Statewide operations console over 45M+ vehicle records, used at Missouri DOT for traffic operations and policy decisions.</p>
+    </div>
+    <div class="proj">
+      <h3>VisionAI</h3>
+      <div class="meta">2nd of 20+, IBM Hackathon 2025</div>
+      <p>Multimodal LLM served with vLLM for live hazard alerts.</p>
+    </div>
+    <div class="proj">
+      <h3>Koo Sentiment Analysis</h3>
+      <div class="meta">w/ PRECOG, 2023</div>
+      <p>CNN/LSTM over 50K+ posts in 5 Indian languages, +20% vs. baselines.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sh"><h2>Skills</h2></div>
+  <table class="skill-table">
+    <tr>
+      <td>Agent harnesses</td>
+      <td>Planner-generator-validator loops with self-correction; custom MCP servers; tool sandboxing; Redis session memory; computer-use agents (Google ADK, LangGraph)</td>
+    </tr>
+    <tr>
+      <td>Evaluation and safety</td>
+      <td>Hallucination eval harnesses (NER and semantic similarity), VLM capability tests, benchmark-contamination audits, prompt-injection guardrails</td>
+    </tr>
+    <tr>
+      <td>Models and training</td>
+      <td>Fine-tuned Qwen2.5-VL-7B, YOLOv11, ResNet18; trained VLA policies on Isaac Sim synthetic data; RAG; vLLM, PyTorch; Gemini, GPT-4, LLaMA</td>
+    </tr>
+    <tr>
+      <td>Systems</td>
+      <td>NVIDIA DeepStream on Jetson Thor, ROS2 and Nav2, AWS (EC2, S3, Lambda), Docker, Kubernetes, CI/CD, PostgreSQL/PostGIS, FastAPI, React</td>
+    </tr>
+  </table>
+</section>
+
+<section id="education">
+  <div class="sh"><h2>Education</h2></div>
+  <div class="edu-grid">
+    <div class="edu">
+      <h3>University of Missouri</h3>
+      <div class="degree">M.S. in Computer Science, GPA 3.7/4.0</div>
+      <div class="details">Aug 2023 - Jul 2025<br>Thesis: <em>LLM-Powered Bioinformatics Agentic System for Protein Data Analysis</em><br>Advisor: Dong Xu</div>
+    </div>
+    <div class="edu">
+      <h3>JNTU Hyderabad</h3>
+      <div class="degree">B.Tech in Computer Science, GPA 8.9/10</div>
+      <div class="details">May 2019 - Jun 2023</div>
+      <span class="gold">Gold Medalist, 1st Rank</span>
+    </div>
+  </div>
+
+  <div class="sh" style="margin-top:40px"><h2>Honors and Awards</h2></div>
+  <div class="award-grid">
+    <div class="aw"><strong>Best Poster Award</strong>, NGTS, Purdue <span>2026</span></div>
+    <div class="aw"><strong>Hackathon Runner-Up</strong>, IBM and MUIDSI <span>2025</span></div>
+    <div class="aw"><strong>Best Research Project</strong>, Mizzou <span>2025</span></div>
+    <div class="aw"><strong>Best Thesis Award</strong>, JNTU <span>2023</span></div>
+    <div class="aw"><strong>Gold Medal</strong>, JNTU <span>2023</span></div>
+    <div class="aw"><strong>Dean's Research Excellence</strong> <span>2023</span></div>
+    <div class="aw"><strong>Outstanding Student</strong>, JNTU-H <span>2023</span></div>
+    <div class="aw"><strong>Winner</strong>, SIET Hackathon 2K22 <span>2022</span></div>
+  </div>
+
+  <div class="sh" style="margin-top:40px"><h2>Certifications</h2></div>
+  <div class="cert-grid">
+    <div class="cert">
+      <h4>Stanford and Google</h4>
+      <p>Stanford Online Agentic AI Program; 5-Day AI Agents Intensive Course with Google</p>
+    </div>
+    <div class="cert">
+      <h4>NVIDIA DLI</h4>
+      <p>Agentic AI Applications, Secure AI Agents, Multimodal AI Agents, RAG Agents with LLMs</p>
+    </div>
+    <div class="cert">
+      <h4>Anthropic Academy</h4>
+      <p>Claude API, Claude Code in Action, MCP (Intro and Advanced), AI Fluency</p>
+    </div>
+  </div>
+
+  <p style="font-size:.78rem;color:var(--text3);margin-top:24px">
+    Invited reviewer, <em>Data and Knowledge Engineering</em> (Elsevier), 2026
   </p>
-  <div class="hero-links">
+</section>
+
+<section id="contact">
+  <div class="sh"><h2>Contact</h2></div>
+  <p style="font-size:.88rem;color:var(--text2)">Feel free to reach out about research, collaborations, or engineering roles.</p>
+  <div class="contact-row">
     <a href="mailto:sghmy@umsystem.edu">
       <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      Email
+      sghmy@umsystem.edu
     </a>
     <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -224,244 +490,9 @@ footer p{font-size:.78rem;color:var(--text3)}
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <h2>Experience</h2>
-
-  <div class="role">
-    <div class="role-header">
-      <div class="role-title">Research Software Engineer</div>
-      <div class="role-org">TITAN Lab, University of Missouri, w/ Yaw Adu-Gyamfi</div>
-      <div class="role-date">Sep 2024 - Present &middot; Missouri DOT and NASA funded</div>
-    </div>
-
-    <div class="focus">
-      <div class="focus-title">Agentic AI <span class="focus-sub">/ adaptive and computer-use agents</span></div>
-      <div class="role-tags">
-        <span class="role-tag">Google ADK</span>
-        <span class="role-tag">LangGraph</span>
-        <span class="role-tag">MCP</span>
-        <span class="role-tag">Gemini</span>
-      </div>
-      <ul class="bullets">
-        <li>Built computer-use agents that operate Missouri DOT's existing systems through MCP tool servers, letting engineers query the statewide live traffic database in plain English.</li>
-        <li>Designed an adaptive planner, generator, and validator loop that re-plans when a step fails. Shipped as 5 services on AWS with CI/CD, cutting latency 60%.</li>
-      </ul>
-    </div>
-
-    <div class="focus">
-      <div class="focus-title">LLM Evaluation, Safety, and Reliability <span class="focus-sub">/ guardrails, validators, eval harnesses</span></div>
-      <ul class="bullets">
-        <li>Hardened agents against prompt injection with guardrails, sandboxed tools, and query validation.</li>
-        <li>Co-authored a benchmark-integrity audit showing 28.8% of the main brain MRI test split leaks from training, yet removing it barely moves accuracy.</li>
-        <li>Co-authored a study showing that roughly 400 labels reach 90% of full-data macro-F1 for African-language topic classification, giving low-resource teams a concrete annotation budget.</li>
-      </ul>
-    </div>
-
-    <div class="focus">
-      <div class="focus-title">Multimodal and Embodied AI <span class="focus-sub">/ Qwen2.5-VL, DeepStream, Jetson Thor, Isaac Sim, ROS2</span></div>
-      <div class="role-tags">
-        <span class="role-tag">Qwen2.5-VL</span>
-        <span class="role-tag">DeepStream</span>
-        <span class="role-tag">Jetson Thor</span>
-        <span class="role-tag">Isaac Sim</span>
-        <span class="role-tag">ROS2</span>
-      </div>
-      <ul class="bullets">
-        <li>Fine-tuned Qwen2.5-VL-7B as a trigger-gated agent over 100 live highway cameras. YOLOv11 and ResNet18 detectors on NVIDIA Jetson Thor keep the 7B model off idle frames, triaging crashes, lane closures, and weather, each confirmed by 482 roadside speed sensors.</li>
-        <li>Built a capability evaluation of which expert work zone inspection checks VLMs can and cannot make from drive-by video.</li>
-        <li>Trained vision-language-action policies on Isaac Sim synthetic data and transferred them to a surveyor and inspector robot pair on real hardware using ROS2, Nav2, and SLAM change maps. Best Poster at NGTS 2026.</li>
-        <li>Built an autonomous sidewalk robot that measures slopes for ADA compliance, with a navigation trade study.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="role">
-    <div class="role-header">
-      <div class="role-title">Graduate Research Assistant</div>
-      <div class="role-org">Digital Biology Lab, University of Missouri, w/ Dong Xu</div>
-      <div class="role-date">Jan 2024 - Jul 2024 &middot; NSF and ERDC funded</div>
-    </div>
-    <ul class="bullets" style="margin-top:10px">
-      <li>Shipped the lab's first production LLM agent with RAG over BLAST and UniProt, cutting lookup time 45%.</li>
-      <li>Co-built an LLM hallucination evaluation suite for GPT-4, LLaMA, and Gemini on 500+ domain QA pairs. Found 3x more factual drift in answers past 4K tokens.</li>
-    </ul>
-  </div>
-
-  <div class="role">
-    <div class="role-header">
-      <div class="role-title">Research Assistant</div>
-      <div class="role-org">TITAN Lab, University of Missouri</div>
-      <div class="role-date">Aug 2023 - Dec 2023 &middot; Missouri DOT funded</div>
-    </div>
-    <ul class="bullets" style="margin-top:10px">
-      <li>Automated statewide sensor data pipelines feeding policy dashboards, cutting processing time 35% and latency 70%.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- PUBLICATIONS -->
-<section id="publications">
-  <h2>Publications</h2>
-  <p style="font-size:.85rem;color:var(--text3);margin-bottom:24px">* equal contribution</p>
-
-  <div class="pub">
-    <div class="pub-venue">TRB Annual Meeting, 2027</div>
-    <div class="pub-title">TITAN-Triage: Trigger-Gated Vision-Language Incident Triage on Live Highway Cameras</div>
-    <div class="pub-authors">C. Joyce*, S. Guda*, T. Muturi*, Y. Adu-Gyamfi</div>
-  </div>
-
-  <div class="pub">
-    <div class="pub-venue">TRB Annual Meeting, 2027</div>
-    <div class="pub-title">What Can Vision-Language Models Assess from Work Zone Drive-By Video? A Checklist-Oriented Inspection Capability Analysis</div>
-    <div class="pub-authors">L. Zhang*, C. Joyce*, S. Guda*, K. Korankye, Y. Adu-Gyamfi, P. Edara</div>
-  </div>
-
-  <div class="pub">
-    <div class="pub-venue">TRB Annual Meeting, 2027</div>
-    <div class="pub-title">An Autonomous Robotic Platform for ADA Slope Compliance Assessment on Sidewalks with a Navigation Trade Study</div>
-    <div class="pub-authors">T. Muturi*, C. Joyce*, S. Guda*, M. Appiah, F. Kazembabaei, Y. Adu-Gyamfi</div>
-  </div>
-
-  <div class="pub">
-    <div class="pub-venue">NGTS, Purdue, 2026</div>
-    <div class="pub-title">Autonomous Work Zone Inspection via Simulation-Trained VLA Models</div>
-    <div class="pub-authors">T. Muturi*, S. Guda*, C. Joyce, Y. Adu-Gyamfi</div>
-    <div class="pub-note">Best Poster Award</div>
-  </div>
-
-  <div class="pub">
-    <div class="pub-venue">Africa in AI @ NeurIPS, 2026</div>
-    <div class="pub-title">How Many Labels Does a Language Need? Annotation Budgets and Cross-Lingual Pooling for African-Language Text Classification</div>
-    <div class="pub-authors">B.P. Vangala, S. Guda, N. Vangala</div>
-  </div>
-
-  <div class="pub">
-    <div class="pub-venue">IEEE JBHI, under review, 2026</div>
-    <div class="pub-title">Scores That Hold, Benchmarks That Leak: Measuring Dataset Contamination in Public Brain-Tumor MRI Classification</div>
-    <div class="pub-authors">B.P. Vangala, S. Guda, L. Peddi, N. Vangala</div>
-    <div class="pub-note">Cited 5 times</div>
-  </div>
-
-  <div class="pub">
-    <div class="pub-venue">arXiv, 2026</div>
-    <div class="pub-title">Evaluation Choices Shape Biomedical ML Claims: A Pediatric Pneumonia Benchmark Case Study</div>
-    <div class="pub-authors">B.P. Vangala, S. Guda, L. Peddi, N. Vangala</div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <h2>Projects</h2>
-
-  <div class="project">
-    <h3>TITAN MERCI</h3>
-    <div class="meta">Missouri DOT, in daily use</div>
-    <p>Statewide operations console over 45M+ vehicle records, used at Missouri DOT for traffic operations and policy decisions.</p>
-  </div>
-
-  <div class="project">
-    <h3>VisionAI</h3>
-    <div class="meta">2nd of 20+, IBM and MUIDSI Hackathon 2025</div>
-    <p>Multimodal LLM served with vLLM for live hazard alerts.</p>
-  </div>
-
-  <div class="project">
-    <h3>Koo Sentiment Analysis</h3>
-    <div class="meta">w/ PRECOG, 2023</div>
-    <p>CNN/LSTM over 50K+ posts in 5 Indian languages, +20% vs. baselines.</p>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <h2>Skills</h2>
-
-  <div class="skill-row">
-    <div class="skill-label">Agent harnesses</div>
-    <div class="skill-list">Planner-generator-validator loops with self-correction; custom MCP servers; tool sandboxing; Redis session memory; computer-use agents (Google ADK, LangGraph)</div>
-  </div>
-  <div class="skill-row">
-    <div class="skill-label">Evaluation and safety</div>
-    <div class="skill-list">Hallucination eval harnesses (NER and semantic similarity), VLM capability tests, benchmark-contamination audits, prompt-injection guardrails</div>
-  </div>
-  <div class="skill-row">
-    <div class="skill-label">Models and training</div>
-    <div class="skill-list">Fine-tuned Qwen2.5-VL-7B, YOLOv11, ResNet18; trained VLA policies on Isaac Sim synthetic data; RAG; vLLM, PyTorch; Gemini, GPT-4, LLaMA</div>
-  </div>
-  <div class="skill-row">
-    <div class="skill-label">Systems</div>
-    <div class="skill-list">NVIDIA DeepStream on Jetson Thor, ROS2 and Nav2, AWS (EC2, S3, Lambda), Docker, Kubernetes, CI/CD, PostgreSQL/PostGIS, FastAPI, React</div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-  <h2>Education</h2>
-
-  <div class="edu">
-    <h3>University of Missouri</h3>
-    <div class="degree">M.S. in Computer Science, GPA 3.7/4.0</div>
-    <div class="details">Aug 2023 - Jul 2025. Thesis: <em>LLM-Powered Bioinformatics Agentic System for Protein Data Analysis</em>. Advisor: Dong Xu.</div>
-  </div>
-
-  <div class="edu">
-    <h3>Jawaharlal Nehru Technological University</h3>
-    <div class="degree">B.Tech in Computer Science, GPA 8.9/10, Gold Medalist (1st rank)</div>
-    <div class="details">May 2019 - Jun 2023</div>
-  </div>
-
-  <h3 style="margin-top:32px;margin-bottom:16px">Honors and Awards</h3>
-  <div class="awards-list">
-    <div class="award"><strong>Best Poster Award</strong>, NGTS, Purdue <span>2026</span></div>
-    <div class="award"><strong>Hackathon Runner-Up</strong>, IBM and MUIDSI <span>2025</span></div>
-    <div class="award"><strong>Best Research Academic Project</strong>, Mizzou <span>2025</span></div>
-    <div class="award"><strong>Best Thesis Award</strong>, JNTU <span>2023</span></div>
-    <div class="award"><strong>Gold Medal</strong>, JNTU <span>2023</span></div>
-    <div class="award"><strong>Dean's Research Excellence Award</strong> <span>2023</span></div>
-    <div class="award"><strong>Outstanding Student Award</strong>, JNTU-H <span>2023</span></div>
-    <div class="award"><strong>Winner</strong>, SIET Hackathon 2K22 <span>2022</span></div>
-  </div>
-
-  <h3 style="margin-top:32px;margin-bottom:16px">Certifications</h3>
-  <div class="cert-row">
-    <h4>Stanford and Google</h4>
-    <p>Stanford Online Agentic AI Program; 5-Day AI Agents Intensive Course with Google</p>
-  </div>
-  <div class="cert-row">
-    <h4>NVIDIA DLI</h4>
-    <p>Agentic AI Applications, Secure AI Agents, Multimodal AI Agents, RAG Agents with LLMs</p>
-  </div>
-  <div class="cert-row">
-    <h4>Anthropic Academy</h4>
-    <p>Claude API, Claude Code in Action, MCP (Intro and Advanced), AI Fluency</p>
-  </div>
-
-  <p style="font-size:.82rem;color:var(--text3);margin-top:24px">
-    Invited reviewer, <em>Data and Knowledge Engineering</em> (Elsevier), 2026
-  </p>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <h2>Contact</h2>
-  <p style="font-size:.92rem;color:var(--text2)">
-    Feel free to reach out about research, collaborations, or engineering roles.
-  </p>
-  <div class="contact-links">
-    <a href="mailto:sghmy@umsystem.edu">sghmy@umsystem.edu</a>
-    <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://linkedin.com/in/sowmyaguda" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
-</section>
-
 </div>
 
-<footer>
-  <div class="container">
-    <p>Sowmya Guda, 2026</p>
-  </div>
-</footer>
+<footer><div class="wrap"><p>Sowmya Guda, 2026</p></div></footer>
 
 </body>
 </html>
