@@ -1,1037 +1,989 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Portfolio of Sowmya Guda — Software Engineer and ML enthusiast. Projects, skills, education, and ways to connect." />
-  <meta name="keywords" content="Sowmya Guda, portfolio, software engineer, machine learning, data science, resume, projects" />
-  <meta name="author" content="Sowmya Guda" />
-  <link rel="canonical" href="https://sowmyaguda.github.io/" />
-  <title>Sowmya Guda — Portfolio</title>
-  <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/131102430" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sowmya Guda — Research Software Engineer</title>
+<meta name="description" content="Research Software Engineer specializing in Agentic AI, LLM Evaluation & Safety, and Multimodal & Embodied AI. NeurIPS 2026, TRB 2027. University of Missouri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:     #0a0a0b;
+  --bg2:    #111113;
+  --bg3:    #1a1a1f;
+  --surface:#222228;
+  --border: #2a2a32;
+  --text:   #e8e8ed;
+  --text2:  #9898a4;
+  --text3:  #6a6a78;
+  --accent: #6366f1;
+  --accent2:#818cf8;
+  --accent3:#4f46e5;
+  --glow:   rgba(99,102,241,.15);
+  --green:  #22c55e;
+  --orange: #f59e0b;
+  --rose:   #f43f5e;
+  --cyan:   #06b6d4;
+  --radius: 16px;
+  --nav-h:  64px;
+}
+[data-theme="light"]{
+  --bg:     #fafafa;
+  --bg2:    #ffffff;
+  --bg3:    #f4f4f5;
+  --surface:#ffffff;
+  --border: #e4e4e7;
+  --text:   #18181b;
+  --text2:  #52525b;
+  --text3:  #a1a1aa;
+  --accent: #4f46e5;
+  --accent2:#6366f1;
+  --accent3:#4338ca;
+  --glow:   rgba(79,70,229,.08);
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent);color:#fff}
 
-  <!-- Open Graph / Twitter -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sowmya Guda — Portfolio" />
-  <meta property="og:description" content="Software Engineer and ML enthusiast. Explore projects and experience." />
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/131102430" />
-  <meta property="og:url" content="https://sowmyaguda.github.io/" />
-  <meta name="twitter:card" content="summary" />
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:var(--nav-h);
+  background:color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter:blur(20px) saturate(1.8);
+  -webkit-backdrop-filter:blur(20px) saturate(1.8);
+  border-bottom:1px solid var(--border);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+nav.hidden{transform:translateY(-100%)}
+nav.scrolled{box-shadow:0 1px 20px rgba(0,0,0,.2)}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  height:100%;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-weight:800;font-size:1.1rem;letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--accent),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-links a{
+  color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;
+  padding:6px 14px;border-radius:8px;transition:all .2s ease;
+  position:relative;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--glow)}
+.theme-toggle{
+  width:36px;height:36px;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg2);color:var(--text2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s ease;font-size:1rem;
+}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.menu-btn{
+  display:none;width:36px;height:36px;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg2);color:var(--text2);cursor:pointer;
+  align-items:center;justify-content:center;font-size:1.1rem;
+}
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-  <link rel="stylesheet" href="style.css?v=20250818-icons" />
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:calc(var(--nav-h) + 40px) 24px 80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%,rgba(99,102,241,.15),transparent),
+    radial-gradient(ellipse 60% 40% at 80% 50%,rgba(6,182,212,.08),transparent),
+    radial-gradient(ellipse 60% 40% at 20% 80%,rgba(244,63,94,.06),transparent);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  opacity:.3;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,black,transparent);
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,black,transparent);
+}
+.hero-content{
+  position:relative;z-index:1;max-width:800px;text-align:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:100px;
+  background:var(--glow);border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  font-size:.8rem;font-weight:500;color:var(--accent2);
+  margin-bottom:28px;
+}
+.hero-badge .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:pulse 2s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{
+  font-size:clamp(2.8rem,7vw,5rem);font-weight:900;
+  letter-spacing:-.04em;line-height:1.05;
+  margin-bottom:20px;
+}
+.hero h1 .gradient{
+  background:linear-gradient(135deg,var(--accent),var(--cyan),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.2rem);color:var(--text2);
+  max-width:600px;margin:0 auto 36px;line-height:1.7;font-weight:400;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:40px;flex-wrap:wrap;
+  margin-bottom:40px;
+}
+.hero-stat{text-align:center}
+.hero-stat .num{
+  font-size:1.8rem;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-stat .label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.hero-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 28px;border-radius:12px;font-size:.9rem;font-weight:600;
+  text-decoration:none;transition:all .25s ease;cursor:pointer;border:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#fff;box-shadow:0 4px 20px rgba(99,102,241,.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(99,102,241,.4)}
+.btn-secondary{
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--border);
+}
+.btn-secondary:hover{border-color:var(--accent);background:var(--glow)}
 
-  <!-- Google Analytics (optional): replace G-XXXXXXX and uncomment to enable -->
-  <!--
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);} gtag('js', new Date());
-    gtag('config', 'G-XXXXXXX');
-  </script>
-  -->
+/* SECTIONS */
+section{padding:100px 24px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--accent2);margin-bottom:12px;
+}
+.section-label::before{
+  content:'';width:20px;height:2px;background:var(--accent);border-radius:2px;
+}
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;
+  letter-spacing:-.03em;margin-bottom:16px;
+}
+.section-desc{color:var(--text2);font-size:1.05rem;max-width:600px;margin-bottom:48px}
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sowmya Guda",
-    "url": "https://sowmyaguda.github.io/",
-    "sameAs": [
-      "https://www.linkedin.com/in/sowmyaguda/",
-      "https://github.com/sowmyaguda"
-    ],
-    "jobTitle": "Software Engineer",
-    "alumniOf": [
-      {"@type": "CollegeOrUniversity", "name": "University of Missouri"},
-      {"@type": "CollegeOrUniversity", "name": "Guru Nanak Institutions Technical Campus"}
-    ]
-  }
-  </script>
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-text p{color:var(--text2);margin-bottom:16px;font-size:1.02rem;line-height:1.8}
+.about-text strong{color:var(--text);font-weight:600}
+.about-highlights{display:flex;flex-direction:column;gap:16px}
+.highlight-card{
+  padding:20px 24px;border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);
+  transition:all .25s ease;
+}
+.highlight-card:hover{border-color:var(--accent);transform:translateX(4px)}
+.highlight-card .icon{font-size:1.4rem;margin-bottom:8px}
+.highlight-card h4{font-size:.95rem;font-weight:700;margin-bottom:4px}
+.highlight-card p{font-size:.82rem;color:var(--text2);line-height:1.5}
+
+/* EXPERIENCE */
+.timeline{position:relative}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:2px;background:linear-gradient(to bottom,var(--accent),var(--cyan),transparent);
+  border-radius:2px;
+}
+.timeline-item{
+  padding-left:36px;margin-bottom:48px;position:relative;
+}
+.timeline-item::before{
+  content:'';position:absolute;left:-5px;top:6px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--bg);
+  box-shadow:0 0 0 2px var(--accent);
+}
+.timeline-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.timeline-role{font-size:1.1rem;font-weight:700}
+.timeline-org{font-size:.95rem;color:var(--text2);margin-bottom:2px}
+.timeline-date{
+  font-size:.8rem;color:var(--accent2);font-weight:600;
+  padding:4px 12px;background:var(--glow);border-radius:6px;white-space:nowrap;
+}
+.timeline-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tag{
+  font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:6px;
+  background:var(--bg3);color:var(--text2);border:1px solid var(--border);
+  font-family:'JetBrains Mono',monospace;
+}
+.timeline-bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
+.timeline-bullets li{
+  font-size:.9rem;color:var(--text2);line-height:1.6;padding-left:20px;position:relative;
+}
+.timeline-bullets li::before{
+  content:'';position:absolute;left:0;top:10px;
+  width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.6;
+}
+
+/* FOCUS AREAS (sub-timeline) */
+.focus-area{margin-top:16px;margin-bottom:8px}
+.focus-area-title{
+  font-size:.85rem;font-weight:700;color:var(--text);
+  padding-bottom:4px;margin-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.focus-area-sub{
+  font-size:.72rem;color:var(--text3);font-style:italic;margin-left:8px;font-weight:400;
+}
+
+/* PUBLICATIONS */
+.pub-grid{display:flex;flex-direction:column;gap:16px}
+.pub-card{
+  padding:24px;border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);
+  transition:all .25s ease;position:relative;overflow:hidden;
+}
+.pub-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.pub-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--cyan));
+  opacity:0;transition:opacity .25s ease;
+}
+.pub-card:hover::before{opacity:1}
+.pub-venue{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--accent2);margin-bottom:8px;
+}
+.pub-venue .award{color:var(--orange)}
+.pub-title{font-size:1rem;font-weight:700;margin-bottom:6px;line-height:1.4}
+.pub-authors{font-size:.82rem;color:var(--text3);margin-bottom:8px}
+.pub-desc{font-size:.85rem;color:var(--text2);line-height:1.6}
+
+/* PROJECTS */
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.project-card{
+  padding:28px;border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);
+  transition:all .25s ease;
+}
+.project-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.15)}
+.project-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.project-card .meta{font-size:.8rem;color:var(--accent2);font-weight:600;margin-bottom:8px}
+.project-card p{font-size:.88rem;color:var(--text2);line-height:1.6}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.skill-group{
+  padding:28px;border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);
+  transition:all .25s ease;
+}
+.skill-group:hover{border-color:var(--accent)}
+.skill-group h3{
+  font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--accent2);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.skill-group h3::before{content:'';width:3px;height:16px;border-radius:2px;background:var(--accent)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{
+  font-size:.78rem;padding:6px 12px;border-radius:8px;
+  background:var(--bg3);color:var(--text2);border:1px solid var(--border);
+  transition:all .2s ease;font-weight:500;
+}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent2);background:var(--glow)}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.edu-card{
+  padding:28px;border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);
+  transition:all .25s ease;
+}
+.edu-card:hover{border-color:var(--accent)}
+.edu-card h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.edu-card .degree{font-size:.9rem;color:var(--accent2);font-weight:500;margin-bottom:4px}
+.edu-card .details{font-size:.82rem;color:var(--text2);line-height:1.6}
+.edu-card .award-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:8px;padding:4px 10px;border-radius:6px;
+  background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(245,158,11,.05));
+  border:1px solid rgba(245,158,11,.2);
+  font-size:.75rem;font-weight:600;color:var(--orange);
+}
+
+/* AWARDS */
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.award-item{
+  padding:16px 20px;border-radius:12px;
+  background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  transition:all .25s ease;
+}
+.award-item:hover{border-color:var(--orange);background:var(--glow)}
+.award-icon{font-size:1.3rem}
+.award-info h4{font-size:.88rem;font-weight:600}
+.award-info span{font-size:.75rem;color:var(--text3)}
+
+/* CERTIFICATIONS */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cert-card{
+  padding:20px 24px;border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);
+  transition:all .25s ease;
+}
+.cert-card:hover{border-color:var(--accent)}
+.cert-card h4{font-size:.9rem;font-weight:700;margin-bottom:8px;color:var(--accent2)}
+.cert-card ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.cert-card li{font-size:.82rem;color:var(--text2);padding-left:16px;position:relative}
+.cert-card li::before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.5}
+
+/* CONTACT / FOOTER */
+.contact{
+  background:var(--bg2);border-top:1px solid var(--border);
+  text-align:center;
+}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.contact-link{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);text-decoration:none;font-size:.88rem;font-weight:500;
+  transition:all .25s ease;
+}
+.contact-link:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.contact-link svg{width:18px;height:18px;fill:currentColor}
+footer{
+  padding:32px 24px;text-align:center;
+  border-top:1px solid var(--border);
+}
+footer p{font-size:.8rem;color:var(--text3)}
+
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* MOBILE NAV */
+.mobile-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;z-index:99;
+  background:color-mix(in srgb, var(--bg) 95%, transparent);
+  backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:16px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  color:var(--text);text-decoration:none;font-size:1.2rem;font-weight:600;
+  padding:12px 32px;border-radius:12px;transition:all .2s ease;
+}
+.mobile-menu a:hover{background:var(--glow);color:var(--accent)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .menu-btn{display:flex}
+  .about-grid,.edu-grid{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+  .timeline-header{flex-direction:column}
+  section{padding:60px 16px}
+  .project-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2.2rem}
+  .hero-cta{flex-direction:column;align-items:center}
+  .awards-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-  <div id="preloader" class="preloader"><div class="spinner"></div><div class="small mt-2 text-muted">[S] Loading Sowmya’s brain…</div></div>
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-glass fixed-top">
-    <div class="container">
-      <a class="navbar-brand fw-semibold" href="#home">Sowmya Guda</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbars" aria-controls="navbars" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">SG</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <span id="theme-icon">&#9789;</span>
       </button>
-      <div class="collapse navbar-collapse" id="navbars">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-          <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-          <li class="nav-item ms-lg-3"><button id="themeToggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button></li>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#publications" onclick="closeMenu()">Publications</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#education" onclick="closeMenu()">Education</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <button class="theme-toggle" onclick="toggleTheme()" style="margin-top:16px">
+    <span>&#9789;</span>
+  </button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Open to opportunities
+    </div>
+    <h1>Sowmya <span class="gradient">Guda</span></h1>
+    <p class="hero-sub">
+      Research Software Engineer turning ML research into deployed systems.
+      Agentic AI, LLM evaluation &amp; safety, and multimodal &amp; embodied AI
+      at the University of Missouri — funded by NASA, DOT, and NSF.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">7</div>
+        <div class="label">Publications</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">3+</div>
+        <div class="label">Years Research</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">100+</div>
+        <div class="label">Live Cameras</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">45M+</div>
+        <div class="label">Vehicle Records</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#publications" class="btn btn-primary">View Research &#8595;</a>
+      <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">About</span>
+      <h2 class="section-title">Building AI that works in the real world</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a <strong>Research Software Engineer</strong> at the TITAN Lab, University of Missouri,
+          where I build <strong>LLM agents</strong> that reason over Missouri DOT's statewide traffic data,
+          <strong>vision-language models</strong> that triage incidents across 100 live highway cameras,
+          and <strong>robots trained in simulation</strong> and deployed on real hardware.
+        </p>
+        <p>
+          My work has produced <strong>5 accepted papers</strong> at NeurIPS 2026, TRB 2027, and NGTS 2026,
+          and a <strong>Best Poster Award</strong>. I focus on making AI systems reliable — through
+          evaluation harnesses, benchmark-integrity audits, and prompt-injection guardrails.
+        </p>
+      </div>
+      <div class="about-highlights reveal reveal-delay-1">
+        <div class="highlight-card">
+          <div class="icon">&#129302;</div>
+          <h4>Agentic AI</h4>
+          <p>Computer-use agents, MCP tool servers, adaptive planner-generator-validator loops deployed on AWS</p>
+        </div>
+        <div class="highlight-card">
+          <div class="icon">&#128737;</div>
+          <h4>LLM Safety &amp; Eval</h4>
+          <p>Prompt-injection guardrails, hallucination eval harnesses, benchmark-contamination audits</p>
+        </div>
+        <div class="highlight-card">
+          <div class="icon">&#128065;</div>
+          <h4>Multimodal &amp; Embodied</h4>
+          <p>Fine-tuned VLMs on live cameras, VLA policies from simulation to real robots with ROS2</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--bg2)">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Experience</span>
+      <h2 class="section-title">Where I've built things</h2>
+    </div>
+    <div class="timeline reveal">
+
+      <!-- TITAN Lab - RSE -->
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role">Research Software Engineer</div>
+            <div class="timeline-org">TITAN Lab, University of Missouri &middot; w/ Yaw Adu-Gyamfi</div>
+            <div style="font-size:.78rem;color:var(--text3);margin-top:2px">Missouri DOT and NASA funded</div>
+          </div>
+          <span class="timeline-date">Sep 2024 &ndash; Present</span>
+        </div>
+
+        <div class="focus-area">
+          <div class="focus-area-title">Agentic AI <span class="focus-area-sub">adaptive and computer-use agents</span></div>
+          <div class="timeline-tags">
+            <span class="tag">Google ADK</span><span class="tag">LangGraph</span>
+            <span class="tag">MCP</span><span class="tag">Gemini</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Built computer-use agents that operate Missouri DOT's existing systems through MCP tool servers, so engineers query the statewide live traffic database in plain English and get same-session answers.</li>
+            <li>Designed an adaptive planner, generator, and validator loop that re-plans when a step fails; shipped as 5 services on AWS with CI/CD, cutting latency 60%.</li>
+          </ul>
+        </div>
+
+        <div class="focus-area">
+          <div class="focus-area-title">LLM Evaluation, Safety &amp; Reliability <span class="focus-area-sub">guardrails, validators, eval harnesses</span></div>
+          <ul class="timeline-bullets">
+            <li>Hardened agents against prompt injection with guardrails, sandboxed tools, and query validation.</li>
+            <li>Co-authored a benchmark-integrity audit showing 28.8% of the main brain MRI test split leaks from training, yet removing it barely moves accuracy.</li>
+            <li>Co-authored a study showing ~400 labels reach 90% of full-data macro-F1 for African-language topic classification, giving low-resource teams a concrete annotation budget.</li>
+          </ul>
+        </div>
+
+        <div class="focus-area">
+          <div class="focus-area-title">Multimodal &amp; Embodied AI <span class="focus-area-sub">Qwen2.5-VL, DeepStream, Jetson Thor, Isaac Sim, ROS2</span></div>
+          <div class="timeline-tags">
+            <span class="tag">Qwen2.5-VL</span><span class="tag">DeepStream</span>
+            <span class="tag">Jetson Thor</span><span class="tag">Isaac Sim</span><span class="tag">ROS2</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Fine-tuned Qwen2.5-VL-7B as a trigger-gated agent over 100 live highway cameras: YOLOv11 and ResNet18 on NVIDIA Jetson Thor keep the 7B model off idle frames, triaging crashes, lane closures, and weather, each confirmed by 482 roadside speed sensors.</li>
+            <li>Built a capability evaluation of which expert work zone inspection checks VLMs can and cannot make from drive-by video.</li>
+            <li>Trained vision-language-action policies on Isaac Sim synthetic data and transferred them to a surveyor and inspector robot pair on real hardware using ROS2, Nav2, and SLAM change maps. Best Poster, NGTS 2026.</li>
+            <li>Built an autonomous sidewalk robot that measures slopes for ADA compliance, with a navigation trade study.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Digital Biology Lab -->
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role">Graduate Research Assistant</div>
+            <div class="timeline-org">Digital Biology Lab, University of Missouri &middot; w/ Dong Xu</div>
+            <div style="font-size:.78rem;color:var(--text3);margin-top:2px">NSF and ERDC funded</div>
+          </div>
+          <span class="timeline-date">Jan 2024 &ndash; Jul 2024</span>
+        </div>
+        <ul class="timeline-bullets" style="margin-top:12px">
+          <li>Shipped the lab's first production LLM agent with RAG over BLAST and UniProt, cutting lookup time 45%.</li>
+          <li>Co-built an LLM hallucination evaluation suite for GPT-4, LLaMA, and Gemini on 500+ domain QA pairs; found 3&times; more factual drift in answers past 4K tokens.</li>
+        </ul>
+      </div>
+
+      <!-- TITAN Lab - RA -->
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role">Research Assistant</div>
+            <div class="timeline-org">TITAN Lab, University of Missouri</div>
+            <div style="font-size:.78rem;color:var(--text3);margin-top:2px">Missouri DOT funded</div>
+          </div>
+          <span class="timeline-date">Aug 2023 &ndash; Dec 2023</span>
+        </div>
+        <ul class="timeline-bullets" style="margin-top:12px">
+          <li>Automated statewide sensor data pipelines feeding policy dashboards, cutting processing time 35% and latency 70%.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Publications</span>
+      <h2 class="section-title">Research &amp; Papers</h2>
+      <p class="section-desc">Peer-reviewed papers and preprints. (* denotes equal contribution)</p>
+    </div>
+    <div class="pub-grid">
+
+      <div class="pub-card reveal">
+        <span class="pub-venue">TRB Annual Meeting 2027</span>
+        <h3 class="pub-title">[1] TITAN-Triage: Trigger-Gated Vision-Language Incident Triage on Live Highway Cameras</h3>
+        <p class="pub-authors">C. Joyce*, <strong>S. Guda*</strong>, T. Muturi*, Y. Adu-Gyamfi</p>
+        <p class="pub-desc">Trigger-gated VLM pipeline: YOLO detectors on 100 live cameras wake Qwen2.5-VL to triage incidents, verified by speed sensors.</p>
+      </div>
+
+      <div class="pub-card reveal">
+        <span class="pub-venue">TRB Annual Meeting 2027</span>
+        <h3 class="pub-title">[2] What Can Vision-Language Models Assess from Work Zone Drive-By Video?</h3>
+        <p class="pub-authors">L. Zhang*, C. Joyce*, <strong>S. Guda*</strong>, K. Korankye, Y. Adu-Gyamfi, P. Edara</p>
+        <p class="pub-desc">Benchmarks VLMs against an expert work zone inspection checklist to map what they can and cannot assess from video.</p>
+      </div>
+
+      <div class="pub-card reveal">
+        <span class="pub-venue">TRB Annual Meeting 2027</span>
+        <h3 class="pub-title">[3] An Autonomous Robotic Platform for ADA Slope Compliance Assessment on Sidewalks</h3>
+        <p class="pub-authors">T. Muturi*, C. Joyce*, <strong>S. Guda*</strong>, M. Appiah, F. Kazembabaei, Y. Adu-Gyamfi</p>
+        <p class="pub-desc">Autonomous robot that measures sidewalk slopes for ADA compliance, with a trade study of navigation approaches.</p>
+      </div>
+
+      <div class="pub-card reveal">
+        <span class="pub-venue">NGTS, Purdue 2026 &nbsp;<span class="award">&#127942; Best Poster Award</span></span>
+        <h3 class="pub-title">[4] Autonomous Work Zone Inspection via Simulation-Trained VLA Models</h3>
+        <p class="pub-authors">T. Muturi*, <strong>S. Guda*</strong>, C. Joyce, Y. Adu-Gyamfi</p>
+        <p class="pub-desc">Vision-language-action policies trained on Isaac Sim synthetic data and transferred to real robots for work zone inspection.</p>
+      </div>
+
+      <div class="pub-card reveal">
+        <span class="pub-venue">Africa in AI @ NeurIPS 2026</span>
+        <h3 class="pub-title">[5] How Many Labels Does a Language Need? Annotation Budgets for African-Language Text Classification</h3>
+        <p class="pub-authors">B.P. Vangala, <strong>S. Guda</strong>, N. Vangala</p>
+        <p class="pub-desc">Learning curves and cross-lingual label pooling across African languages to set annotation budgets for text classifiers.</p>
+      </div>
+
+      <div class="pub-card reveal">
+        <span class="pub-venue">IEEE JBHI &middot; Under Review &middot; Cited 5&times;</span>
+        <h3 class="pub-title">[6] Scores That Hold, Benchmarks That Leak: Measuring Dataset Contamination in Brain-Tumor MRI</h3>
+        <p class="pub-authors">B.P. Vangala, <strong>S. Guda</strong>, L. Peddi, N. Vangala</p>
+        <p class="pub-desc">Audits public brain-tumor MRI benchmarks for duplicate, patient, and source leakage across nine model architectures.</p>
+      </div>
+
+      <div class="pub-card reveal">
+        <span class="pub-venue">arXiv 2026</span>
+        <h3 class="pub-title">[7] Evaluation Choices Shape Biomedical ML Claims: A Pediatric Pneumonia Benchmark Case Study</h3>
+        <p class="pub-authors">B.P. Vangala, <strong>S. Guda</strong>, L. Peddi, N. Vangala</p>
+        <p class="pub-desc">Shows how evaluation choices change headline medical-imaging claims.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--bg2)">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Projects</span>
+      <h2 class="section-title">Selected work</h2>
+    </div>
+    <div class="project-grid">
+      <div class="project-card reveal">
+        <h3>TITAN MERCI</h3>
+        <div class="meta">Missouri DOT &middot; In daily use</div>
+        <p>Statewide operations console over 45M+ vehicle records, in daily use at Missouri DOT for traffic operations and policy decisions.</p>
+      </div>
+      <div class="project-card reveal reveal-delay-1">
+        <h3>VisionAI</h3>
+        <div class="meta">&#127942; 2nd of 20+ &middot; IBM Hackathon 2025</div>
+        <p>Multimodal LLM served with vLLM for live hazard alerts. Runner-up at the IBM &amp; MUIDSI hackathon.</p>
+      </div>
+      <div class="project-card reveal reveal-delay-2">
+        <h3>Koo Sentiment Analysis</h3>
+        <div class="meta">w/ PRECOG &middot; 2023</div>
+        <p>CNN/LSTM over 50K+ posts in 5 Indian languages, achieving +20% improvement vs. baselines for multilingual sentiment classification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Skills</span>
+      <h2 class="section-title">Technical expertise</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3>Agent Harnesses</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Planner-Generator-Validator</span>
+          <span class="skill-tag">MCP Servers</span>
+          <span class="skill-tag">Tool Sandboxing</span>
+          <span class="skill-tag">Redis Sessions</span>
+          <span class="skill-tag">Google ADK</span>
+          <span class="skill-tag">LangGraph</span>
+          <span class="skill-tag">Computer-Use Agents</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-1">
+        <h3>Evaluation &amp; Safety</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Hallucination Eval</span>
+          <span class="skill-tag">NER Similarity</span>
+          <span class="skill-tag">VLM Capability Tests</span>
+          <span class="skill-tag">Benchmark Audits</span>
+          <span class="skill-tag">Prompt Injection Guards</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-2">
+        <h3>Models &amp; Training</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Qwen2.5-VL-7B</span>
+          <span class="skill-tag">YOLOv11</span>
+          <span class="skill-tag">ResNet18</span>
+          <span class="skill-tag">VLA Policies</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">vLLM</span>
+          <span class="skill-tag">Gemini</span>
+          <span class="skill-tag">GPT-4</span>
+          <span class="skill-tag">LLaMA</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-3">
+        <h3>Systems &amp; Deployment</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">NVIDIA DeepStream</span>
+          <span class="skill-tag">Jetson Thor</span>
+          <span class="skill-tag">ROS2 / Nav2</span>
+          <span class="skill-tag">Isaac Sim</span>
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">PostgreSQL/PostGIS</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">React</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--bg2)">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Education</span>
+      <h2 class="section-title">Academic background</h2>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <h3>University of Missouri</h3>
+        <div class="degree">M.S. in Computer Science &middot; GPA 3.7/4.0</div>
+        <div class="details">
+          Aug 2023 &ndash; Jul 2025<br>
+          Thesis: <em>LLM-Powered Bioinformatics Agentic System for Protein Data Analysis</em><br>
+          Advisor: Dong Xu
+        </div>
+      </div>
+      <div class="edu-card">
+        <h3>JNTU Hyderabad</h3>
+        <div class="degree">B.Tech in Computer Science &middot; GPA 8.9/10</div>
+        <div class="details">
+          May 2019 &ndash; Jun 2023
+        </div>
+        <span class="award-badge">&#127942; Gold Medalist &mdash; 1st Rank</span>
+      </div>
+    </div>
+
+    <!-- Awards -->
+    <div class="reveal" style="margin-top:48px">
+      <span class="section-label">Honors &amp; Awards</span>
+    </div>
+    <div class="awards-grid reveal" style="margin-top:20px">
+      <div class="award-item">
+        <span class="award-icon">&#127942;</span>
+        <div class="award-info"><h4>Best Poster Award</h4><span>NGTS, Purdue &middot; 2026</span></div>
+      </div>
+      <div class="award-item">
+        <span class="award-icon">&#127942;</span>
+        <div class="award-info"><h4>Hackathon Runner-Up</h4><span>IBM &amp; MUIDSI &middot; 2025</span></div>
+      </div>
+      <div class="award-item">
+        <span class="award-icon">&#127942;</span>
+        <div class="award-info"><h4>Best Research Project</h4><span>Mizzou &middot; 2025</span></div>
+      </div>
+      <div class="award-item">
+        <span class="award-icon">&#127942;</span>
+        <div class="award-info"><h4>Best Thesis Award</h4><span>JNTU &middot; 2023</span></div>
+      </div>
+      <div class="award-item">
+        <span class="award-icon">&#127941;</span>
+        <div class="award-info"><h4>Gold Medal</h4><span>JNTU &middot; 2023</span></div>
+      </div>
+      <div class="award-item">
+        <span class="award-icon">&#11088;</span>
+        <div class="award-info"><h4>Dean's Research Excellence</h4><span>2023</span></div>
+      </div>
+      <div class="award-item">
+        <span class="award-icon">&#11088;</span>
+        <div class="award-info"><h4>Outstanding Student</h4><span>JNTU-H &middot; 2023</span></div>
+      </div>
+      <div class="award-item">
+        <span class="award-icon">&#127942;</span>
+        <div class="award-info"><h4>Winner, SIET Hackathon</h4><span>2022</span></div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="reveal" style="margin-top:48px">
+      <span class="section-label">Certifications</span>
+    </div>
+    <div class="cert-grid reveal" style="margin-top:20px">
+      <div class="cert-card">
+        <h4>Stanford &amp; Google</h4>
+        <ul>
+          <li>Stanford Online Agentic AI Program</li>
+          <li>5-Day AI Agents Intensive Course with Google</li>
+        </ul>
+      </div>
+      <div class="cert-card">
+        <h4>NVIDIA DLI</h4>
+        <ul>
+          <li>Agentic AI Applications</li>
+          <li>Secure AI Agents</li>
+          <li>Multimodal AI Agents</li>
+          <li>RAG Agents with LLMs</li>
+        </ul>
+      </div>
+      <div class="cert-card">
+        <h4>Anthropic Academy</h4>
+        <ul>
+          <li>Claude API</li>
+          <li>Claude Code in Action</li>
+          <li>MCP (Intro and Advanced)</li>
+          <li>AI Fluency</li>
         </ul>
       </div>
     </div>
-  </nav>
 
-  <!-- Hero -->
-  <header class="hero" id="home">
-    <canvas id="particles-canvas"></canvas>
-    <div class="hero-content container d-flex flex-column flex-md-row align-items-center justify-content-between text-center text-md-start">
-      <div class="hero-text mb-4 mb-md-0">
-        <h1 class="display-3 fw-bold">Hi, I'm <span class="text-gradient">Sowmya</span></h1>
-        <p class="lead mb-3"><span id="typed"></span><span class="typed-cursor">|</span></p>
-        <p class="tagline">CS graduate student specializing in AI-powered solutions and cloud technologies that drive measurable impact.</p>
-        <div class="mt-4 d-flex gap-3 flex-wrap justify-content-center justify-content-md-start">
-          <a href="#contact" class="btn btn-primary btn-pill"><i class="fa-solid fa-message me-2"></i>Get in Touch</a>
-          <a id="resumeBtn" href="assets/resume.pdf" download class="btn btn-outline-light btn-pill d-none"><i class="fa-solid fa-download me-2"></i>Download Resume</a>
-        </div>
-        <div class="social">
-          <a href="mailto:sghmy@missouri.edu" aria-label="Email" data-tooltip="Email"><i class="fa-solid fa-envelope"></i></a>
-          <a href="https://linkedin.com/in/sowmyaguda" target="_blank" rel="noopener" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" aria-label="GitHub" data-tooltip="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://twitter.com/sowmyaguda" target="_blank" rel="noopener" aria-label="Twitter" data-tooltip="Twitter"><i class="fa-brands fa-twitter"></i></a>
-        </div>
-      </div>
-      <img class="avatar order-first order-md-last" src="assets/image.png" alt="Sowmya Guda" loading="lazy" width="240" height="240" />
+    <div class="reveal" style="margin-top:24px;text-align:center">
+      <p style="font-size:.82rem;color:var(--text3)">
+        Invited reviewer, <em>Data &amp; Knowledge Engineering</em> (Elsevier), 2026
+      </p>
     </div>
-    <div class="scroll-indicator">
-      <a href="#about" class="scroll-down">
-        <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner reveal">
+    <span class="section-label">Contact</span>
+    <h2 class="section-title">Let's connect</h2>
+    <p class="section-desc" style="margin:0 auto 16px">
+      I'm always interested in discussing research collaborations, engineering roles, and new ideas in AI.
+    </p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:sghmy@umsystem.edu">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Email
+      </a>
+      <a class="contact-link" href="https://github.com/sowmyaguda" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/sowmyaguda" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
       </a>
     </div>
-  </header>
-
-  <!-- About -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title" data-text="ABOUT">About Me</h2>
-      <p class="lead text-center mb-3">Highly motivated Computer Science graduate student with extensive expertise in software engineering, machine learning, and cloud technologies.</p>
-      <ul class="list-unstyled text-center mb-5">
-        <li>🎓 M.S. in Computer Science — University of Missouri, Columbia (GPA: 3.7/4.0)</li>
-        <li>🎓 B.Tech in Computer Science — Sreyas Institute of Engineering &amp; Technology (GPA: 8.9/10)</li>
-        <li>🏅 Dean’s List | Outstanding Student Award</li>
-      </ul>
-      <div class="row g-5">
-        <div class="col-lg-6">
-          <h3>My Journey</h3>
-          <p>With proven expertise in TensorFlow, Docker, Kubernetes, and cloud platforms, I've successfully developed scalable web platforms, implemented advanced ML models, and optimized workflows to improve efficiency by up to 40%. My research contributions include publications in computer vision and ongoing work with the ASCE-ASME Journal of Risk and Uncertainty.</p>
-          <p>Currently pursuing my Master's at the University of Missouri with a 3.7 GPA, I'm actively engaged in cutting-edge research integrating AI in web applications and deploying large-scale ML models in cloud environments. My commitment to continuous learning and innovation drives my goal to contribute to impactful research and development projects.</p>
-          <h3 class="mt-4">Values &amp; Philosophy</h3>
-          <p>Continuous learner, knowledge sharer, and advocate for ethical AI.</p>
-          <h3 class="mt-4">Outside Interests</h3>
-          <p class="mb-0">Research, mentoring juniors, hackathons, community service, and gaming.</p>
-        </div>
-        <div class="col-lg-6">
-          <h3>How I Work</h3>
-          <div class="row row-cols-1 row-cols-sm-2 g-4 mt-2">
-            <div class="col">
-              <div class="card glass h-100">
-                <div class="card-body">
-                  <i class="fa-solid fa-code fs-3 text-primary mb-2"></i>
-                  <h5 class="card-title">Clean Code</h5>
-                  <p class="card-text small">Writing maintainable, efficient, and scalable solutions.</p>
-                </div>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card glass h-100">
-                <div class="card-body">
-                  <i class="fa-solid fa-lightbulb fs-3 text-primary mb-2"></i>
-                  <h5 class="card-title">Innovation</h5>
-                  <p class="card-text small">Exploring AI/ML and cloud trends to build cutting-edge systems.</p>
-                </div>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card glass h-100">
-                <div class="card-body">
-                  <i class="fa-solid fa-users fs-3 text-primary mb-2"></i>
-                  <h5 class="card-title">Collaboration</h5>
-                  <p class="card-text small">Thriving in cross-functional teams to deliver impactful results.</p>
-                </div>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card glass h-100">
-                <div class="card-body">
-                  <i class="fa-solid fa-gauge-high fs-3 text-primary mb-2"></i>
-                  <h5 class="card-title">Performance</h5>
-                  <p class="card-text small">Optimizing workflows for speed, reliability, and user experience.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Now -->
-  <section id="now" class="section alt">
-    <div class="container">
-      <h2 class="section-title"  data-text="NOW">What I’m Doing Now</h2>
-      <div class="row g-4 align-items-stretch">
-        <div class="col-md-6" >
-          <div class="card glass h-100">
-            <div class="card-body">
-              <h5 class="mb-2">Building</h5>
-              <p class="mb-0">A Generative AI side project exploring retrieval-augmented generation and lightweight agents for personal knowledge management.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6"  >
-          <div class="card glass h-100">
-            <div class="card-body">
-              <h5 class="mb-2">Learning</h5>
-              <p class="mb-0">WebGPU for on-device ML acceleration and deeper systems for efficient inference pipelines.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="text-center mt-3 small text-muted">Inspired by <a href="https://nownownow.com" target="_blank" rel="noopener">nownownow.com</a></div>
-    </div>
-  </section>
-
-  <!-- Experience / Leadership timeline -->
-  <section id="experience" class="section alt">
-    <div class="container">
-      <h2 class="section-title" data-text="EXPERIENCE">Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-point"></div>
-          <div class="timeline-card glass">
-            <h5 class="mb-1">Research Assistant</h5>
-            <div class="small text-muted">University of Missouri • Jan 2024 – Present • Columbia, MO</div>
-            <p class="mb-0">Spearheaded development of a D3.js-based platform for Missouri Department of Transportation (MoDOT), enhancing data visualization capabilities by 40%. Conducted extensive testing and refinement to ensure scalability and reliability, significantly increasing stakeholder satisfaction and improving decision-making processes through interactive transportation data insights.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-point"></div>
-          <div class="timeline-card glass">
-            <h5 class="mb-1">Student Research Assistant</h5>
-            <div class="small text-muted">University of Missouri • Sep 2023 – Jan 2024 • Columbia, MO</div>
-            <p class="mb-0">Leveraged HPC Nautilus supercomputing platform to optimize TensorFlow-based image recognition models, leading to a 20% improvement in accuracy. Collaborated with multidisciplinary team to integrate advanced image processing techniques using OpenCV and EDA, enhancing overall performance and scalability of models in production environments.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-point"></div>
-          <div class="timeline-card glass">
-            <h5 class="mb-1">Salesforce Developer Intern</h5>
-            <div class="small text-muted">SmartInternz • Apr 2022 – Jun 2022 • Hyderabad, India</div>
-            <p class="mb-0">Engineered custom Apex and Visualforce solutions to optimize SQL queries, resulting in a 70% performance improvement. Automated complex report generation processes, enhancing data management efficiency and reducing manual effort by 50%, significantly streamlining business operations.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Volunteering & Leadership -->
-  <section id="leadership" class="section">
-    <div class="container">
-      <h2 class="section-title" data-text="LEADERSHIP">Volunteering & Leadership</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-point"></div>
-          <div class="timeline-card glass">
-            <h5 class="mb-1">Coordinator of Volunteers</h5>
-            <div class="small text-muted">NSS Club, Sreyas Engineering and Technology • Mar 2019 – May 2023</div>
-            <p class="mb-0">Led and coordinated various community service activities and social outreach programs. Organized events focused on education, environmental awareness, and health camps, engaging hundreds of students in meaningful volunteer work while demonstrating leadership skills in mobilizing resources and motivating volunteers.</p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-point"></div>
-          <div class="timeline-card glass">
-            <h5 class="mb-1">Internshala Student Ambassador</h5>
-            <div class="small text-muted">Sreyas Institute of Engineering and Technology • Jun 2019 – Aug 2019</div>
-            <p class="mb-0">Promoted internship opportunities, career development programs, and online courses to fellow students. Organized workshops and information sessions, successfully enhancing professional development and increasing awareness of career opportunities at the institute.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section id="projects" class="section">
-    <div class="container">
-      <h2 class="section-title" data-text="PROJECTS">Featured Projects</h2>
-      <div class="filter-bar d-flex flex-wrap gap-2 justify-content-center mb-4">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="ml">ML</button>
-        <button class="filter-btn" data-filter="cv">CV</button>
-        <button class="filter-btn" data-filter="cloud">Cloud</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="dataviz">DataViz</button>
-      </div>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-          <article class="project card glass h-100" data-tags="ml,cv">
-            <div class="card-body">
-              <div class="project-icon">
-                <i class="fa-solid fa-brain"></i>
-              </div>
-              <h5 class="card-title">Brain Tumor Detection with MR Images</h5>
-              <p class="card-text">YOLOv7 + ResNet to classify tumor regions. Achieved ~95% accuracy on curated dataset.</p>
-              <div class="tags">
-                <span>YOLOv7</span><span>Python</span><span>OpenCV</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" class="project-link" aria-label="GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
-                <a href="projects/brain-tumor.html" class="project-link" aria-label="Case Study">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4" >
-          <article class="project card glass h-100" data-tags="cloud,web">
-            <div class="card-body">
-              <div class="project-icon">
-                <i class="fa-solid fa-cloud"></i>
-              </div>
-              <h5 class="card-title">Cloud-based Social Media Kiosk</h5>
-              <p class="card-text">Serverless media sharing using AWS S3, Lambda, API Gateway. Role-based access and presigned URLs.</p>
-              <div class="tags">
-                <span>AWS</span><span>Serverless</span><span>Security</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" class="project-link" aria-label="GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
-                <a href="#" class="project-link" aria-label="Case Study">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4" >
-          <article class="project card glass h-100" data-tags="ml,web">
-            <div class="card-body">
-              <div class="project-icon">
-                <i class="fa-solid fa-face-smile"></i>
-              </div>
-              <h5 class="card-title">Facial Expression Recognition + Mood Music</h5>
-              <p class="card-text">Real-time CNN + audio sentiment analysis to recommend playlists from camera input.</p>
-              <div class="tags">
-                <span>CNN</span><span>Flask</span><span>Python</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" class="project-link" aria-label="GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
-                <a href="#" class="project-link" aria-label="Case Study">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4" >
-          <article class="project card glass h-100" data-tags="ml,cv">
-            <div class="card-body">
-              <div class="project-icon">
-                <i class="fa-solid fa-bug"></i>
-              </div>
-              <h5 class="card-title">Automated Detection of Insect-like Herbivorous</h5>
-              <p class="card-text">Computer vision pipeline to monitor Kachnar trees and identify threats with 93% accuracy.</p>
-              <div class="tags">
-                <span>TensorFlow</span><span>Computer Vision</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" class="project-link" aria-label="GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
-                <a href="#" class="project-link" aria-label="Case Study">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4" >
-          <article class="project card glass h-100" data-tags="cv">
-            <div class="card-body">
-              <div class="project-icon">
-                <i class="fa-solid fa-video"></i>
-              </div>
-              <h5 class="card-title">Low-light Infrastructure Detection</h5>
-              <p class="card-text">Object detection tuned for long-distance, low-light scenarios to support surveillance.</p>
-              <div class="tags">
-                <span>OpenCV</span><span>Object Detection</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" class="project-link" aria-label="GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
-                <a href="#" class="project-link" aria-label="Case Study">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <!-- Additional projects per user content -->
-      <div class="row g-4 mt-1">
-        <div class="col-md-6 col-lg-4">
-          <article class="project card glass h-100" data-tags="web,dataviz">
-            <div class="card-body">
-              <div class="project-icon"><i class="fa-solid fa-chart-line"></i></div>
-              <h5 class="card-title">TITAN: Interactive Visual Analytics for Big Data</h5>
-              <p class="card-text">D3.js platform for MoDOT transportation data; improved decision-making by 40%.</p>
-              <div class="tags"><span>D3.js</span><span>MERN</span><span>FastAPI</span></div>
-              <div class="project-links">
-                <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" class="project-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" class="project-link" data-bs-toggle="modal" data-bs-target="#projTitan" aria-label="Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4" >
-          <article class="project card glass h-100" data-tags="ml,cv">
-            <div class="card-body">
-              <div class="project-icon"><i class="fa-solid fa-microscope"></i></div>
-              <h5 class="card-title">Advanced Face Mask Detection</h5>
-              <p class="card-text">YOLOv5-based real-time detection system developed during COVID-19.</p>
-              <div class="tags"><span>YOLOv5</span><span>TensorFlow</span></div>
-              <div class="project-links">
-                <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" class="project-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" class="project-link" data-bs-toggle="modal" data-bs-target="#projMask" aria-label="Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4" >
-          <article class="project card glass h-100" data-tags="ml,cloud">
-            <div class="card-body">
-              <div class="project-icon"><i class="fa-solid fa-shield-halved"></i></div>
-              <h5 class="card-title">Securing Federated ML Clusters</h5>
-              <p class="card-text">Designed secure FL environments using encryption and edge principles.</p>
-              <div class="tags"><span>Federated Learning</span><span>Security</span></div>
-              <div class="project-links">
-                <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" class="project-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" class="project-link" data-bs-toggle="modal" data-bs-target="#projFL" aria-label="Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="col-md-6 col-lg-4" >
-          <article class="project card glass h-100" data-tags="ml,web">
-            <div class="card-body">
-              <div class="project-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-              <h5 class="card-title">Detection of Hallucinations in LLMs</h5>
-              <p class="card-text">Researched patterns in LLM hallucinations; evaluation via Helm deployments.</p>
-              <div class="tags"><span>LLMs</span><span>Helm</span></div>
-              <div class="project-links">
-                <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener" class="project-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" class="project-link" data-bs-toggle="modal" data-bs-target="#projLLM" aria-label="Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Technical Expertise -->
-  <section id="skills" class="section alt">
-    <div class="container">
-      <h2 class="section-title" data-text="EXPERTISE">Technical Expertise</h2>
-      <p class="text-center mb-5">Technologies I've worked with in real-world projects and professional environments</p>
-      
-      <div class="row g-4">
-        <!-- Programming Languages -->
-        <div class="col-lg-6">
-          <div class="skill-card glass">
-            <div class="skill-header">
-              <span class="skill-icon"><i class="fa-solid fa-code"></i></span>
-              <h5>Programming Languages</h5>
-            </div>
-            <div class="skill-items">
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech python"><i class="fa-brands fa-python"></i></span>
-                  <div>
-                    <strong>Python</strong>
-                    <small>AI/ML, automation, data science</small>
-                  </div>
-                </div>
-                <span class="skill-level expert">5y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech java"><i class="fa-brands fa-java"></i></span>
-                  <div>
-                    <strong>Java</strong>
-                    <small>Spring Boot, enterprise apps</small>
-                  </div>
-                </div>
-                <span class="skill-level proficient">3y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech javascript"><i class="fa-brands fa-js-square"></i></span>
-                  <div>
-                    <strong>JavaScript</strong>
-                    <small>Full-stack, React, Node.js</small>
-                  </div>
-                </div>
-                <span class="skill-level proficient">3y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech cpp"><i class="fa-solid fa-code"></i></span>
-                  <div>
-                    <strong>C/C++</strong>
-                    <small>Systems, algorithms, competitive programming</small>
-                  </div>
-                </div>
-                <span class="skill-level intermediate">2y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech sql"><i class="fa-solid fa-database"></i></span>
-                  <div>
-                    <strong>SQL</strong>
-                    <small>Database design, optimization</small>
-                  </div>
-                </div>
-                <span class="skill-level proficient">3y+</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- AI/ML Technologies -->
-        <div class="col-lg-6">
-          <div class="skill-card glass">
-            <div class="skill-header">
-              <span class="skill-icon"><i class="fa-solid fa-brain"></i></span>
-              <h5>AI/ML Technologies</h5>
-            </div>
-            <div class="skill-items">
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech tensorflow"><i class="fa-solid fa-brain"></i></span>
-                  <div>
-                    <strong>TensorFlow</strong>
-                    <small>Deep learning, computer vision</small>
-                  </div>
-                </div>
-                <span class="skill-level expert">4y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech pytorch"><i class="fa-solid fa-fire"></i></span>
-                  <div>
-                    <strong>PyTorch</strong>
-                    <small>Neural networks, research</small>
-                  </div>
-                </div>
-                <span class="skill-level proficient">2y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech opencv"><i class="fa-solid fa-eye"></i></span>
-                  <div>
-                    <strong>OpenCV</strong>
-                    <small>Image processing, computer vision</small>
-                  </div>
-                </div>
-                <span class="skill-level expert">3y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech pandas"><i class="fa-solid fa-chart-line"></i></span>
-                  <div>
-                    <strong>Pandas & NumPy</strong>
-                    <small>Data analysis, manipulation</small>
-                  </div>
-                </div>
-                <span class="skill-level expert">4y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech sklearn"><i class="fa-solid fa-microscope"></i></span>
-                  <div>
-                    <strong>Scikit-learn</strong>
-                    <small>Classical ML algorithms</small>
-                  </div>
-                </div>
-                <span class="skill-level proficient">3y+</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Backend Development -->
-        <div class="col-lg-6">
-          <div class="skill-card glass">
-            <div class="skill-header">
-              <span class="skill-icon"><i class="fa-solid fa-server"></i></span>
-              <h5>Backend Development</h5>
-            </div>
-            <div class="skill-items">
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech fastapi"><i class="fa-solid fa-bolt"></i></span>
-                  <div>
-                    <strong>FastAPI</strong>
-                    <small>High-performance REST APIs</small>
-                  </div>
-                </div>
-                <span class="skill-level proficient">2y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech nodejs"><i class="fa-brands fa-node-js"></i></span>
-                  <div>
-                    <strong>Node.js</strong>
-                    <small>Express, RESTful services</small>
-                  </div>
-                </div>
-                <span class="skill-level proficient">3y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech react"><i class="fa-brands fa-react"></i></span>
-                  <div>
-                    <strong>MERN Stack</strong>
-                    <small>Full-stack applications</small>
-                  </div>
-                </div>
-                <span class="skill-level intermediate">2y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech salesforce"><i class="fa-brands fa-salesforce"></i></span>
-                  <div>
-                    <strong>Salesforce</strong>
-                    <small>Apex, Visualforce</small>
-                  </div>
-                </div>
-                <span class="skill-level intermediate">1y+</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cloud & DevOps -->
-        <div class="col-lg-6">
-          <div class="skill-card glass">
-            <div class="skill-header">
-              <span class="skill-icon"><i class="fa-solid fa-cloud"></i></span>
-              <h5>Cloud & DevOps</h5>
-            </div>
-            <div class="skill-items">
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech aws"><i class="fa-brands fa-aws"></i></span>
-                  <div>
-                    <strong>AWS</strong>
-                    <small>S3, Lambda, EC2, API Gateway</small>
-                  </div>
-                </div>
-                <span class="skill-level proficient">3y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech docker"><i class="fa-brands fa-docker"></i></span>
-                  <div>
-                    <strong>Docker</strong>
-                    <small>Containerization, microservices</small>
-                  </div>
-                </div>
-                <span class="skill-level proficient">2y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech kubernetes"><i class="fa-solid fa-dharmachakra"></i></span>
-                  <div>
-                    <strong>Kubernetes</strong>
-                    <small>Container orchestration</small>
-                  </div>
-                </div>
-                <span class="skill-level intermediate">2y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech jenkins"><i class="fa-brands fa-jenkins"></i></span>
-                  <div>
-                    <strong>Jenkins</strong>
-                    <small>CI/CD pipelines</small>
-                  </div>
-                </div>
-                <span class="skill-level intermediate">1y+</span>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info">
-                  <span class="skill-icon-tech hpc"><i class="fa-solid fa-server"></i></span>
-                  <div>
-                    <strong>HPC Nautilus</strong>
-                    <small>High-performance computing</small>
-                  </div>
-                </div>
-                <span class="skill-level current">Current</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- My Stack -->
-  <section id="stack" class="section">
-    <div class="container">
-      <h2 class="section-title"  data-text="STACK">My Stack</h2>
-      <div class="row g-4">
-        <div class="col-sm-6 col-lg-3" data-aos="zoom-in">
-          <div class="stack-card glass h-100">
-            <div class="stack-icon gradient-1"><i class="fa-brands fa-python"></i></div>
-            <h6>Python</h6>
-            <p class="small mb-2">Data, ML, backend scripting.</p>
-            <div class="stack-tags"><span class="love">Love it</span><span>Power user</span></div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-lg-3" >
-          <div class="stack-card glass h-100">
-            <div class="stack-icon gradient-2"><i class="fa-brands fa-aws"></i></div>
-            <h6>AWS</h6>
-            <p class="small mb-2">Serverless, storage, IaC basics.</p>
-            <div class="stack-tags"><span>Power user</span><span>Cloud</span></div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-lg-3" >
-          <div class="stack-card glass h-100">
-            <div class="stack-icon gradient-3"><i class="fa-brands fa-js"></i></div>
-            <h6>JavaScript/TS</h6>
-            <p class="small mb-2">Full‑stack apps and tooling.</p>
-            <div class="stack-tags"><span>Web</span><span>Learning</span></div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-lg-3" >
-          <div class="stack-card glass h-100">
-            <div class="stack-icon gradient-1"><i class="fa-solid fa-robot"></i></div>
-            <h6>ML Tooling</h6>
-            <p class="small mb-2">PyTorch, TF, scikit‑learn.</p>
-            <div class="stack-tags"><span class="love">Love it</span><span>ML</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tech Journey -->
-  <section id="tech-journey" class="section alt">
-    <div class="container">
-      <h2 class="section-title"  data-text="TIMELINE">Tech Journey</h2>
-      <div class="timeline">
-        <div class="timeline-item" >
-          <div class="timeline-point"></div>
-          <div class="timeline-card glass">
-            <h5 class="mb-1">2021 — Python</h5>
-            <div class="small text-muted">Foundations, data manipulation, scripting</div>
-          </div>
-        </div>
-        <div class="timeline-item"  >
-          <div class="timeline-point"></div>
-          <div class="timeline-card glass">
-            <h5 class="mb-1">2022 — ML Apps</h5>
-            <div class="small text-muted">Built and shipped computer vision/NLP prototypes</div>
-          </div>
-        </div>
-        <div class="timeline-item"  >
-          <div class="timeline-point"></div>
-          <div class="timeline-card glass">
-            <h5 class="mb-1">2023 — Cloud + DevOps</h5>
-            <div class="small text-muted">Serverless, CI/CD, security-aware deployments</div>
-          </div>
-        </div>
-        <div class="timeline-item"  >
-          <div class="timeline-point"></div>
-          <div class="timeline-card glass">
-            <h5 class="mb-1">2024 — Full‑stack + GenAI</h5>
-            <div class="small text-muted">Data-driven products with LLMs and great UX</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education -->
-  <section id="education" class="section">
-    <div class="container">
-      <h2 class="section-title" data-text="EDUCATION">Education</h2>
-      <div class="row g-4">
-        <div class="col-md-6">
-          <div class="card glass h-100">
-            <div class="card-body">
-              <h5>University of Missouri, USA</h5>
-              <p class="mb-1">MS in Computer Science (Aug 2023 – May 2025)</p>
-              <p class="text-muted small mb-2">GPA: 3.7 / 4.0</p>
-              <p class="mb-1"><strong>Focus:</strong> Advanced coursework and research on integrating AI in web applications and deploying large-scale ML models in cloud environments</p>
-              <p class="mb-0 small">Member: CAI Association, actively participated in research seminars on AI technologies and their applications</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="card glass h-100">
-            <div class="card-body">
-              <h5>Sreyas Institute of Engineering and Technology, India</h5>
-              <p class="mb-1">BTech in Computer Science (2019 – 2023)</p>
-              <p class="text-muted small mb-2">GPA: 8.9 / 10</p>
-              <p class="mb-1 small"><strong>Achievements:</strong> Graduated as top performer, Dean's List Certificate, Outstanding Student Award</p>
-              <p class="mb-0 small">Led coding competitions and workshops, coordinated community service through NSS Club</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Publications / Awards / Certs condensed -->
-  <section id="publications" class="section alt">
-    <div class="container">
-      <h2 class="section-title" data-text="ACHIEVEMENTS">Publications & Honors</h2>
-      <div class="row g-4">
-        <div class="col-lg-6">
-          <div class="card glass h-100">
-            <div class="card-body">
-              <h5 class="mb-3">Publications</h5>
-              <ul class="list-unstyled mb-0">
-                <li class="mb-3">
-                  <strong>Face Mask Detection Using YOLOv5</strong>
-                  <div class="small text-muted">Guda, S., et al. (2023). YMER, Volume 22, Issue 01, ISSN: 0044-0477</div>
-                  <div class="small text-muted">Research on YOLOv5-based face mask detection system for automated monitoring of mask compliance in public spaces during COVID-19, addressing technical challenges of real-time detection with high accuracy and rapid processing times.</div>
-                </li>
-                <li class="mb-2">
-                  <strong>TITAN - Interactive Visual Analytics for Big Data</strong>
-                  <div class="small text-muted">Paper in Progress: ASCE-ASME Journal of Risk and Uncertainty</div>
-                  <div class="small text-muted">D3.js-based platform for Missouri Department of Transportation enabling enhanced decision-making through interactive data visualization with 40% improvement in analytical capabilities.</div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="card glass h-100">
-            <div class="card-body">
-              <h5 class="mb-3">Honors & Certifications</h5>
-              <ul class="list-unstyled mb-3">
-                <li class="mb-2"><strong>Dean's List Certificate</strong> (Jun 2023) - Highest GPA in Computer Science program</li>
-                <li class="mb-2"><strong>Outstanding Performer Award</strong> (Jun 2023) - Best Student and Topper of the batch</li>
-                <li class="mb-2"><strong>AWS Cloud Practitioner</strong> — Honeywell (Jan 2023)</li>
-                <li class="mb-2"><strong>Salesforce Apex Developer</strong> — SmartInternz (Aug 2022)</li>
-                <li class="mb-2"><strong>GRE Score: 321</strong> (Aug 2023) - Verbal: 155 (66th percentile), Quantitative: 166 (84th percentile)</li>
-                <li><strong>Duolingo English Test: 120</strong> (Jan 2023) - High proficiency across all language skills</li>
-              </ul>
-              <div class="badge-row">
-                <span class="badge-card"><i class="fa-brands fa-aws"></i> AWS</span>
-                <span class="badge-card"><i class="fa-brands fa-google"></i> Google Cloud</span>
-                <span class="badge-card"><i class="fa-solid fa-graduation-cap"></i> Coursera</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section id="testimonials" class="section">
-    <div class="container">
-      <h2 class="section-title"  data-text="WORDS">Testimonials</h2>
-      <div class="row g-4">
-        <div class="col-md-6" >
-          <div class="card glass h-100">
-            <div class="card-body">
-              <p class="mb-2">“Sowmya brings clarity and momentum to every project. Her solutions are pragmatic, scalable, and well-communicated.”</p>
-              <div class="small text-muted">— Mentor, IEEE Student Branch</div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6"  >
-          <div class="card glass h-100">
-            <div class="card-body">
-              <p class="mb-2">“Exceptionally fast learner with strong ownership. Delivered ML features that improved accuracy and UX.”</p>
-              <div class="small text-muted">— Project Teammate</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GitHub Activity -->
-  <section id="github" class="section alt">
-    <div class="container">
-      <h2 class="section-title"  data-text="GITHUB">Live GitHub</h2>
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-6" >
-          <img class="img-fluid glass" alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=sowmyaguda&show_icons=true&theme=transparent" />
-        </div>
-        <div class="col-lg-6" >
-          <div class="card glass h-100">
-            <div class="card-body">
-              <h5 class="mb-2">Recent Activity</h5>
-              <ul id="activityFeed" class="small mb-0 list-unstyled"><li class="text-muted">Loading…</li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="section">
-    <div class="container">
-      <h2 class="section-title text-center" data-text="CONTACT">Get In Touch</h2>
-      <div class="row justify-content-center">
-        <div class="col-lg-7">
-          <div class="card glass">
-            <div class="card-body">
-              <p class="text-center mb-4">Open to Software/ML roles. Have a question about a project? Ask me — I reply quickly.</p>
-              <form class="contact-form" action="mailto:sghmy@missouri.edu" method="POST" enctype="text/plain">
-                <div class="row g-3">
-                  <div class="col-md-6"><input type="text" class="form-control" name="name" placeholder="Your name" required></div>
-                  <div class="col-md-6"><input type="email" class="form-control" name="email" placeholder="Your email" required></div>
-                  <div class="col-12"><textarea class="form-control" name="message" rows="4" placeholder="Message" required></textarea></div>
-                </div>
-                <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
-                  <button type="submit" class="btn btn-primary btn-pill"><i class="fa-solid fa-paper-plane me-2"></i>Send</button>
-                  <div class="d-flex gap-3">
-                    <a href="mailto:sghmy@missouri.edu" class="link-underline">sghmy@missouri.edu</a>
-                    <a href="https://linkedin.com/in/sowmyaguda" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://github.com/sowmyaguda" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="text-center py-4 footer">
-    <div class="container small">
-      &copy; <span id="year"></span> Sowmya Guda • Built with care · Visits: <span id="visitCount">—</span>
-      <div class="mt-1">📱 <a href="tel:+15736399433">+1 (573) 639‑9433</a> • 📧 <a href="mailto:sghmy@missouri.edu">sghmy@missouri.edu</a></div>
-    </div>
-  </footer>
-
-  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js"></script>
-  <script src="scripts.js?v=20250818"></script>
-  
-  <!-- AMA Modal -->
-  <div class="modal fade" id="amaModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content glass">
-        <div class="modal-header">
-          <h5 class="modal-title">Ask Me Anything</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <form id="amaForm">
-            <div class="mb-3"><input class="form-control" name="name" placeholder="Your name" required></div>
-            <div class="mb-3"><input class="form-control" name="email" type="email" placeholder="Your email" required></div>
-            <div class="mb-3"><textarea class="form-control" name="question" rows="4" placeholder="Your question" required></textarea></div>
-            <button type="submit" class="btn btn-primary btn-pill">Send</button>
-          </form>
-        </div>
-      </div>
-    </div>
   </div>
-  
-  <!-- AMA Floating Button -->
-  <button id="amaButton" class="ama-btn" aria-label="Ask Me Anything"><i class="fa-solid fa-comment-dots"></i></button>
+</section>
 
-  <!-- Project Modals -->
-  <div class="modal fade" id="projTitan" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-      <div class="modal-content glass">
-        <div class="modal-header">
-          <h5 class="modal-title">TITAN: Interactive Visual Analytics for Big Data</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p><strong>Problem:</strong> Transportation data scattered across formats made it hard to explore and communicate insights.</p>
-          <p><strong>Approach:</strong> Built a D3.js visualization platform backed by a MERN + FastAPI stack. Added robust filtering, zoomable charts, and exportable reports.</p>
-          <p><strong>Impact:</strong> Improved decision-making by 40% (internal metric from stakeholder feedback).</p>
-          <div class="chips"><span>D3.js</span><span>MERN</span><span>FastAPI</span></div>
-        </div>
-        <div class="modal-footer">
-          <a class="btn btn-primary btn-pill" href="https://github.com/sowmyaguda" target="_blank" rel="noopener">View Code</a>
-        </div>
-      </div>
-    </div>
-  </div>
+<footer>
+  <p>&copy; 2026 Sowmya Guda. Built with care.</p>
+</footer>
 
-  <div class="modal fade" id="projMask" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-      <div class="modal-content glass">
-        <div class="modal-header">
-          <h5 class="modal-title">Advanced Face Mask Detection</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p><strong>Problem:</strong> Need for real-time compliance monitoring during COVID-19.</p>
-          <p><strong>Approach:</strong> YOLOv5 with transfer learning and data augmentation, optimized preprocessing pipeline.</p>
-          <p><strong>Outcome:</strong> Reliable real-time performance on camera streams.</p>
-          <div class="chips"><span>YOLOv5</span><span>TensorFlow</span><span>OpenCV</span></div>
-        </div>
-        <div class="modal-footer">
-          <a class="btn btn-primary btn-pill" href="https://github.com/sowmyaguda" target="_blank" rel="noopener">View Code</a>
-        </div>
-      </div>
-    </div>
-  </div>
+<script>
+// Theme toggle
+function toggleTheme(){
+  const html=document.documentElement;
+  const current=html.getAttribute('data-theme');
+  const next=current==='dark'?'light':'dark';
+  html.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.getElementById('theme-icon').innerHTML=next==='dark'?'☽':'☀';
+}
+(function(){
+  const saved=localStorage.getItem('theme');
+  if(saved){
+    document.documentElement.setAttribute('data-theme',saved);
+    const icon=document.getElementById('theme-icon');
+    if(icon)icon.innerHTML=saved==='dark'?'☽':'☀';
+  }
+})();
 
-  <div class="modal fade" id="projFL" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-      <div class="modal-content glass">
-        <div class="modal-header">
-          <h5 class="modal-title">Securing Federated ML Clusters</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p><strong>Problem:</strong> Privacy and robustness risks in federated learning clusters.</p>
-          <p><strong>Approach:</strong> Designed secure aggregation, encryption at rest/in transit, and edge‑aware configs; documented threat modeling.</p>
-          <p><strong>Outcome:</strong> Hardened deployments with clear operational runbooks.</p>
-          <div class="chips"><span>Federated Learning</span><span>Security</span><span>AWS</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+// Nav hide/show on scroll
+let lastY=0;
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  if(y>lastY&&y>100)nav.classList.add('hidden');
+  else nav.classList.remove('hidden');
+  if(y>20)nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  lastY=y;
+},{passive:true});
 
-  <div class="modal fade" id="projLLM" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-      <div class="modal-content glass">
-        <div class="modal-header">
-          <h5 class="modal-title">Detection of Hallucinations in LLMs</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p><strong>Problem:</strong> LLM hallucinations degrade user trust and system reliability.</p>
-          <p><strong>Approach:</strong> Cataloged hallucination types, built evaluation harness, and deployed testbeds via Helm.</p>
-          <p><strong>Outcome:</strong> Repeatable evaluation with metrics for mitigation strategies.</p>
-          <div class="chips"><span>LLMs</span><span>Helm</span><span>Kubernetes</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+// Active nav link
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a[href^="#"]');
+const observer2=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const link=document.querySelector('.nav-links a[href="#'+e.target.id+'"]');
+      if(link)link.classList.add('active');
+    }
+  });
+},{threshold:0.3,rootMargin:'-64px 0px 0px 0px'});
+sections.forEach(s=>observer2.observe(s));
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>observer.observe(el));
+
+// Mobile menu
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+</script>
 </body>
 </html>
